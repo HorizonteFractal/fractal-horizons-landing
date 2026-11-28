@@ -10,6 +10,9 @@ import { CommercialQuoteForm } from "./CommercialQuoteForm";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
 import { COMMERCIAL_WHATSAPP_URL } from "@/lib/commercial-sites";
 import type { QuoteModel } from "@/lib/commercial-quote";
+import { COMMERCIAL_PRICES, DELIVERY_TERMS, formatCommercialPrice } from "@/lib/commercial-offer";
+import { CommercialFAQ } from "./CommercialFAQ";
+import { CommercialResponsible } from "./CommercialResponsible";
 
 const container = "mx-auto max-w-6xl px-6";
 const section = "py-24 md:py-32";
@@ -30,8 +33,8 @@ function CommercialHero() {
         <img src="/horizonte-fractal-logo.png" alt="" aria-hidden="true" width={160} height={160} fetchPriority="high" decoding="async" className="mx-auto h-32 w-32 rounded-xl md:h-40 md:w-40" />
         <p className="mx-auto mt-3 max-w-4xl font-display text-5xl font-bold tracking-normal text-foreground max-[340px]:text-4xl sm:text-6xl md:text-7xl">Horizonte <span className="text-gradient">Fractal</span></p>
         <Eyebrow>SITES PROFISSIONAIS PARA ADVOGADOS E ESCRITÓRIOS</Eyebrow>
-        <h1 className="mx-auto mt-5 max-w-4xl font-display text-5xl font-bold tracking-normal max-[340px]:text-4xl sm:text-6xl md:text-7xl">Sites profissionais para <span className="text-gradient">advogados e escritórios.</span></h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">Criamos sites rápidos, elegantes e estratégicos para advogados e escritórios que querem transformar sua presença digital em novas oportunidades.</p>
+        <h1 className="mx-auto mt-5 max-w-4xl font-display text-5xl font-bold tracking-normal max-[340px]:text-4xl sm:text-6xl md:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>
+        <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">Apresente suas áreas de atuação e facilite o contato para a primeira consulta pelo WhatsApp. Um site com SEO básico para apoiar a visibilidade do escritório e a captação de clientes, sem promessa de posição no Google ou de resultados.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3"><CommercialContact /><ProductAnchor /></div>
       </div>
     </section>
@@ -40,16 +43,16 @@ function CommercialHero() {
 
 function ProblemSection() {
   const items = [
-    { number: "01", title: "Credibilidade", text: "Apresente seu negócio com uma presença digital profissional.", Icon: ShieldCheck },
-    { number: "02", title: "Clareza", text: "Mostre seus serviços de forma simples e objetiva.", Icon: Eye },
-    { number: "03", title: "Conversão", text: "Facilite o próximo passo para quem quer entrar em contato.", Icon: MessageCircle },
+    { number: "01", title: "Apresentação profissional", text: "Apresente o advogado ou escritório e suas informações profissionais, como o registro na OAB.", Icon: ShieldCheck },
+    { number: "02", title: "Áreas de atuação", text: "Explique em quais áreas jurídicas você atua e como funciona o atendimento.", Icon: Eye },
+    { number: "03", title: "Primeiro contato", text: "Facilite a conversa pelo WhatsApp para quem deseja solicitar a primeira consulta.", Icon: MessageCircle },
   ];
   return (
     <section className={`${section} border-t border-border/60`} aria-labelledby="problem-title">
       <div className={container}>
-        <div className="mx-auto max-w-3xl text-center"><Eyebrow>UM SITE PODE FAZER MAIS</Eyebrow><h2 id="problem-title" className={heading}>Seu negócio merece uma presença digital à altura do que oferece.</h2>
-          <p className="mt-5 text-muted-foreground">Um site desatualizado, confuso ou pouco profissional pode transmitir uma impressão diferente daquela que você gostaria de passar aos seus clientes.</p>
-          <p className="mt-3 text-muted-foreground">A Horizonte Fractal cria experiências digitais que combinam design, clareza e estratégia para apresentar seu negócio de forma profissional.</p>
+        <div className="mx-auto max-w-3xl text-center"><Eyebrow>UM SITE PODE FAZER MAIS</Eyebrow><h2 id="problem-title" className={heading}>Quem procura orientação jurídica precisa entender como você pode atender.</h2>
+          <p className="mt-5 text-muted-foreground">Áreas de atuação pouco claras e informações de contato difíceis de encontrar podem atrapalhar o primeiro contato com seu escritório.</p>
+          <p className="mt-3 text-muted-foreground">A Horizonte Fractal organiza a apresentação do advogado, dos serviços jurídicos e dos caminhos para conversar pelo WhatsApp.</p>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">{items.map(({ number, title, text, Icon }) => <Card key={title} className="rounded-2xl glass p-7"><div className="flex items-center justify-between text-brand-orange"><Icon className="h-6 w-6" aria-hidden="true" /><span className="font-display text-sm">{number}</span></div><h3 className="mt-6 text-xl tracking-normal">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></Card>)}</div>
       </div>
@@ -58,8 +61,8 @@ function ProblemSection() {
 }
 
 const products = [
-  { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, title: "Presença profissional sem complicação.", description: "Um site elegante e objetivo para advogados que precisam estabelecer uma presença digital profissional.", price: "R$ 797", url: ESSENCIAL_SITE_URL, features: ["Design profissional", "Layout responsivo", "Apresentação de serviços", "Integração com WhatsApp", "SEO básico", "Publicação do site"] },
-  { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para advogados e escritórios", highlight: true, title: "Mais espaço para apresentar seu escritório.", description: "Uma estrutura mais completa para advogados e escritórios que precisam comunicar seus serviços, diferenciais e posicionamento com mais profundidade.", price: "R$ 1.497", url: PROFISSIONAL_SITE_URL, features: ["Design profissional", "Layout responsivo", "Estrutura ampliada", "Apresentação de serviços", "Seção institucional", "Integração com WhatsApp", "SEO básico", "Publicação do site"] },
+  { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, title: "Sua atuação e seu contato em um só lugar.", description: "Apresente seus serviços jurídicos e ofereça um caminho direto para a primeira conversa pelo WhatsApp.", price: COMMERCIAL_PRICES.essencial, url: ESSENCIAL_SITE_URL, features: ["Design profissional", "Layout para computador e celular", "Apresentação dos serviços jurídicos", "Integração com WhatsApp", "SEO básico", "Publicação do site"] },
+  { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para advogados e escritórios", highlight: true, title: "Apresente também a identidade do escritório.", description: "Além dos serviços jurídicos e do WhatsApp, inclui uma seção institucional para apresentar o escritório.", price: COMMERCIAL_PRICES.profissional, url: PROFISSIONAL_SITE_URL, features: ["Seção institucional do escritório", "Apresentação dos serviços jurídicos", "Design profissional", "Layout para computador e celular", "Integração com WhatsApp", "SEO básico", "Publicação do site"] },
 ];
 
 function ProductCard({ product }: { product: typeof products[number] }) {
@@ -72,7 +75,10 @@ function ProductCard({ product }: { product: typeof products[number] }) {
       <p className="mt-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">{product.audience}</p>
       <h3 className="mt-2 text-2xl tracking-normal md:text-3xl">{product.title}</h3>
       <p className="mt-4 text-sm text-muted-foreground">{product.description}</p>
-      <p className="mt-8 font-display text-5xl font-semibold text-foreground">{product.price}</p>
+       <p className="mt-8 font-display text-5xl font-semibold text-foreground">{formatCommercialPrice(product.price)}</p>
+       {/* PREENCHER: parcelamento real de cada plano — quantidade de parcelas, valor, juros e meio de pagamento; linha opcional oculta enquanto não confirmado. */}
+       {/* PREENCHER: número de seções/páginas e quantidade de áreas de atuação de cada plano; não inferir limites a partir das demonstrações. */}
+       {/* PREENCHER: inclusão e limites por plano de FAQ, equipe, mapa, depoimentos, Google Meu Negócio e revisões; as demonstrações não definem o escopo contratado. */}
       <ul className="mb-8 mt-8 space-y-3">{product.features.map((feature) => <li key={feature} className="flex items-start gap-2.5 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" aria-hidden="true" /><span>{feature}</span></li>)}</ul>
       <Button asChild className="mt-auto h-auto w-full rounded-full bg-sunset px-4 py-3 text-sm font-semibold shadow-soft"><a href={product.url} target="_blank" rel="noopener noreferrer">Ver {product.name}<ArrowRight aria-hidden="true" /></a></Button>
     </Card>
@@ -91,13 +97,7 @@ function LawyerSitesSection({ onSelectModel }: { onSelectModel: (model: QuoteMod
 
 const comparison = [
   ["Para quem", "Advogado autônomo", "Advogado ou escritório"],
-  ["Estrutura", "Objetiva", "Completa"],
-  ["Apresentação de serviços", "✓", "✓"],
-  ["WhatsApp", "✓", "✓"],
-  ["Responsivo", "✓", "✓"],
-  ["SEO básico", "✓", "✓"],
-  ["Conteúdo institucional ampliado", "—", "✓"],
-  ["Estrutura avançada", "—", "✓"],
+  ["Seção institucional do escritório", "—", "✓"],
 ];
 
 function ComparisonValue({ value }: { value: string }) {
@@ -109,7 +109,8 @@ function ComparisonValue({ value }: { value: string }) {
 function ProductComparison() {
   return (
     <section className={section} aria-labelledby="comparison-title"><div className={container}>
-      <div className="mx-auto max-w-3xl text-center"><Eyebrow>QUAL MODELO É PARA VOCÊ?</Eyebrow><h2 id="comparison-title" className={heading}>Escolha a estrutura que combina com seu momento.</h2></div>
+       <div className="mx-auto max-w-3xl text-center"><Eyebrow>QUAL MODELO É PARA VOCÊ?</Eyebrow><h2 id="comparison-title" className={heading}>O que muda entre os dois planos?</h2><p className="mt-5 text-muted-foreground">Os dois incluem apresentação dos serviços jurídicos, WhatsApp, layout para computador e celular, SEO básico e publicação. O Profissional acrescenta a seção institucional do escritório.</p></div>
+       {/* PREENCHER: linhas comparativas de páginas/seções, áreas de atuação, FAQ, equipe, mapa, depoimentos, Google Meu Negócio e revisões somente após confirmar inclusão e quantidades por plano. */}
       <table className="mt-14 hidden w-full text-left text-sm md:table"><caption className="sr-only">Comparação entre Site Essencial e Site Profissional</caption><thead><tr className="border-b border-border"><th scope="col" className="px-5 py-5 font-medium text-muted-foreground">Característica</th><th scope="col" className="px-5 py-5 font-display text-lg font-semibold">Essencial</th><th scope="col" className="px-5 py-5 font-display text-lg font-semibold text-brand-orange">Profissional</th></tr></thead><tbody>{comparison.map(([label, essential, professional]) => <tr key={label} className="border-b border-border/60"><th scope="row" className="px-5 py-4 font-normal text-muted-foreground">{label}</th><td className="px-5 py-4"><ComparisonValue value={essential} /></td><td className="px-5 py-4"><ComparisonValue value={professional} /></td></tr>)}</tbody></table>
       <div className="mt-10 grid gap-6 md:hidden">{["Essencial", "Profissional"].map((name, index) => <Card key={name} className="rounded-2xl glass p-6"><h3 className="text-xl tracking-normal">{name}</h3><dl className="mt-5">{comparison.map((row) => <div key={row[0]} className="grid grid-cols-2 gap-3 border-t border-border py-3 text-sm"><dt className="text-muted-foreground">{row[0]}</dt><dd><ComparisonValue value={row[index + 1]} /></dd></div>)}</dl></Card>)}</div>
       <div className="mt-10 flex justify-center"><CommercialContact className="whitespace-normal text-center">Ainda está em dúvida? Fale conosco</CommercialContact></div>
@@ -119,8 +120,8 @@ function ProductComparison() {
 
 function ConditionsSection() {
   const items = [
-    { Icon: Clock, title: "Entrega em até 7 dias úteis", text: "Do início do projeto à publicação do seu site." },
-    { Icon: FileText, title: "Materiais fornecidos por você", text: "Para desenvolver o site, você envia a logo, os textos e as imagens do seu escritório." },
+    { Icon: Clock, title: `Entrega em até ${DELIVERY_TERMS.businessDays} dias úteis`, text: "O prazo começa a contar após o recebimento da logo, dos textos e das imagens do advogado ou escritório." },
+    { Icon: FileText, title: "Materiais fornecidos por você", text: "Você envia a logo, os textos sobre suas áreas de atuação e as imagens do advogado ou escritório." },
     { Icon: ClipboardCheck, title: "Escopo definido por plano", text: "Cada plano inclui exatamente os itens listados na sua apresentação." },
   ];
   return (
@@ -128,6 +129,9 @@ function ConditionsSection() {
       <div className={container}>
         <div className="mx-auto max-w-3xl text-center"><Eyebrow>ESCOPO E CONDIÇÕES</Eyebrow><h2 id="conditions-title" className={heading}>Tudo esclarecido antes de começar.</h2><p className="mt-5 text-muted-foreground">Sem surpresas: você sabe exatamente o que recebe em cada modelo.</p></div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">{items.map(({ Icon, title, text }) => <Card key={title} className="rounded-2xl glass p-7"><Icon className="h-6 w-6 text-brand-orange" aria-hidden="true" /><h3 className="mt-6 text-xl tracking-normal">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></Card>)}</div>
+        {/* PREENCHER: confirmar se a redação é extra (com valor e escopo) ou incluída no Profissional antes de exibir a opção.
+        <p className="mt-6 text-center text-muted-foreground">Não tem os textos? Podemos redigir para você.</p>
+        */}
       </div>
     </section>
   );
@@ -135,8 +139,8 @@ function ConditionsSection() {
 
 function ProcessSection() {
   const steps = [
-    ["01", "Conversamos", "Entendemos seu negócio, suas necessidades e o modelo ideal para você."],
-    ["02", "Definimos", "Organizamos as informações e definimos a estrutura do site."],
+    ["01", "Conversamos", "Entendemos suas áreas de atuação, o atendimento do escritório e o modelo ideal para você."],
+    ["02", "Definimos", "Organizamos os materiais, os serviços jurídicos e as informações de contato do site."],
     ["03", "Desenvolvemos", "Criamos e ajustamos seu site com foco em qualidade e experiência."],
     ["04", "Publicamos", "Colocamos seu novo site no ar."],
   ];
@@ -148,13 +152,13 @@ function DifferentialsSection() {
     { Icon: Monitor, title: "Design profissional", text: "Interfaces modernas e pensadas para transmitir credibilidade." },
     { Icon: Smartphone, title: "Responsividade", text: "Seu site funciona bem em computadores, tablets e celulares." },
     { Icon: Zap, title: "Performance", text: "Estrutura desenvolvida pensando em velocidade e experiência." },
-    { Icon: MessageCircle, title: "Atendimento direto", text: "Você conversa diretamente com quem desenvolve seu projeto." },
+    { Icon: MessageCircle, title: "Atendimento direto", text: "Você conversa diretamente com quem desenvolve o site do seu escritório." },
   ];
   return <section className={section} aria-labelledby="differences-title"><div className={container}><div className="mx-auto max-w-3xl text-center"><Eyebrow>POR QUE HORIZONTE FRACTAL</Eyebrow><h2 id="differences-title" className={heading}>Tecnologia sem complicação.</h2></div><div className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2">{items.map(({ Icon, title, text }) => <div key={title} className="flex gap-4 border-t border-border pt-6"><Icon aria-hidden="true" className="h-6 w-6 shrink-0 text-brand-orange" /><div><h3 className="text-xl tracking-normal">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></div></div>)}</div></div></section>;
 }
 
 function AboutSection() {
-  return <section id="sobre" className={`${section} border-y border-border/60`} aria-labelledby="about-title"><div className={`${container} text-center`}><h2 id="about-title" className={heading}>Tecnologia aplicada ao crescimento.</h2><div className="mx-auto mt-6 max-w-3xl text-muted-foreground"><p>A Horizonte Fractal desenvolve experiências digitais para empresas e profissionais que querem transformar sua presença online em uma ferramenta de negócio.</p><p className="mt-4">Unimos design, tecnologia e estratégia para criar soluções digitais objetivas, profissionais e preparadas para crescer junto com o cliente.</p></div></div></section>;
+  return <section id="sobre" className={`${section} border-y border-border/60`} aria-labelledby="about-title"><div className={`${container} text-center`}><h2 id="about-title" className={heading}>Uma apresentação digital para sua atuação jurídica.</h2><div className="mx-auto mt-6 max-w-3xl text-muted-foreground"><p>A Horizonte Fractal desenvolve sites para advogados e pequenos escritórios que precisam apresentar seus serviços jurídicos e facilitar o contato.</p><p className="mt-4">Organizamos as áreas de atuação, as informações do escritório e o acesso ao WhatsApp em uma apresentação profissional.</p></div></div></section>;
 }
 
 function FinalCTA({ model, onModelChange }: { model: QuoteModel | ""; onModelChange: (model: QuoteModel | "") => void }) {
@@ -163,5 +167,5 @@ function FinalCTA({ model, onModelChange }: { model: QuoteModel | ""; onModelCha
 
 export function CommercialLanding() {
   const [model, setModel] = useState<QuoteModel | "">("");
-  return <><a href="#conteudo-comercial" className="skip-link">Pular para o conteúdo</a><CommercialHeader /><main id="conteudo-comercial" className="min-h-dvh"><CommercialHero /><ProblemSection /><LawyerSitesSection onSelectModel={setModel} /><ProductComparison /><ConditionsSection /><ProcessSection /><DifferentialsSection /><AboutSection /><FinalCTA model={model} onModelChange={setModel} /></main><CommercialFooter /><div className="max-sm:[&_span]:animate-none motion-reduce:[&_span]:animate-none"><WhatsAppFloat href={COMMERCIAL_WHATSAPP_URL} label="Falar no WhatsApp" /></div></>;
+   return <><a href="#conteudo-comercial" className="skip-link">Pular para o conteúdo</a><CommercialHeader /><main id="conteudo-comercial" className="min-h-dvh"><CommercialHero /><ProblemSection /><LawyerSitesSection onSelectModel={setModel} /><ProductComparison /><CommercialFAQ /><ConditionsSection /><ProcessSection /><DifferentialsSection /><AboutSection /><CommercialResponsible /><FinalCTA model={model} onModelChange={setModel} /></main><CommercialFooter /><div className="max-sm:[&_span]:animate-none motion-reduce:[&_span]:animate-none"><WhatsAppFloat href={COMMERCIAL_WHATSAPP_URL} label="Falar no WhatsApp" /></div></>;
 }

@@ -14,3 +14,9 @@
 ## Quote requests
 - [x] Add the commercial form and private storage before the WhatsApp handoff.
 - [x] Verify the browser handoff and read back a test request from storage.
+
+## Melhorias comerciais e privacidade
+- [x] Ajustar promessa jurídica, planos e prazo sem inventar condições.
+- [x] Adicionar FAQ, responsável e espaços ocultos PREENCHER.
+- [x] Atualizar formulário, rodapé, privacidade e compartilhamento; imagem pendente por falta de foto adequada.
+- [x] Verificar navegação, formulário, acessibilidade e telas; listar pendências.

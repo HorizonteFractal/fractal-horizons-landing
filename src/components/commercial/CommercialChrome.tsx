@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Menu, X, ArrowRight, ArrowUp, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMMERCIAL_INSTAGRAM_URL, COMMERCIAL_WHATSAPP_URL } from "@/lib/commercial-sites";
+import { Link } from "@tanstack/react-router";
 
 const links = [
   { label: "Início", href: "#inicio" },
@@ -60,12 +61,13 @@ export function CommercialFooter() {
     <footer className="border-t border-border/60">
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div><Brand /><p className="mt-3 text-sm text-muted-foreground">Tecnologia, design e estratégia para negócios digitais.</p></div>
+          <div><Brand /><p className="mt-3 text-sm text-muted-foreground">Sites para advogados e pequenos escritórios.</p><a href="mailto:horizontefractal@gmail.com" className="mt-3 block break-all text-sm text-muted-foreground hover:text-foreground">horizontefractal@gmail.com</a>{/* PREENCHER: CNPJ e razão social reais; bloco oculto até confirmação. */}</div>
           <nav aria-label="Rodapé comercial" className="flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted-foreground">
             {links.filter((link) => link.label !== "Sobre" && link.label !== "Contato").map((link) => <a key={link.href} href={link.href} className="link-underline hover:text-foreground">{link.label}</a>)}
             <a href={COMMERCIAL_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-foreground">Contato</a>
             <a href={COMMERCIAL_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-foreground">WhatsApp</a>
             <a href={COMMERCIAL_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 link-underline hover:text-foreground"><Instagram className="h-4 w-4 shrink-0" aria-hidden="true" /><span>Instagram</span></a>
+            <Link to="/privacidade" className="link-underline hover:text-foreground">Privacidade</Link>
           </nav>
         </div>
         <div className="mt-10 flex items-center justify-between gap-4 border-t border-border/60 pt-6">

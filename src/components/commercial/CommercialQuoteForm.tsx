@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { quoteSchema, QUOTE_MODELS, type QuoteModel } from "@/lib/commercial-quote";
 import { registerQuoteRequest } from "@/lib/api/commercial-quote.functions";
 import { getCommercialWhatsAppUrl } from "@/lib/commercial-sites";
+import { Link } from "@tanstack/react-router";
 
 const fields = [
   { name: "name", label: "Nome", autoComplete: "name", maxLength: 100 },
@@ -100,10 +101,11 @@ export function CommercialQuoteForm({ model, onModelChange }: {
         <div hidden><label htmlFor="quote-website">Site</label><input id="quote-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       </fieldset>
       <p id="quote-purpose" className="mt-4 text-sm text-muted-foreground">A Horizonte Fractal usa esses dados para responder ao seu pedido de orçamento.</p>
+      <p className="mt-2 text-sm text-muted-foreground"><Link to="/privacidade" className="underline underline-offset-4 hover:text-foreground">Política de Privacidade</Link></p>
       {failed && <p role="alert" className="mt-3 text-sm text-destructive">Não foi possível registrar o pedido. Tente novamente.</p>}
       <div className="mt-5 pr-14 sm:pr-0">
         <Button type="submit" disabled={pending} aria-describedby="quote-purpose" className="h-auto min-h-11 w-full whitespace-normal rounded-full bg-sunset px-4 py-3 shadow-soft sm:w-auto">
-          <MessageCircle aria-hidden="true" />{pending ? "Registrando pedido…" : "Solicitar orçamento e abrir WhatsApp"}<ArrowRight aria-hidden="true" />
+          <MessageCircle aria-hidden="true" />{pending ? "Registrando pedido…" : "Quero meu site"}<ArrowRight aria-hidden="true" />
         </Button>
       </div>
     </form>

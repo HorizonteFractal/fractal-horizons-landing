@@ -3,10 +3,10 @@ import { CommercialLanding } from "@/components/commercial/CommercialLanding";
 
 export const Route = createFileRoute("/sites")({
   head: () => {
-    const title = "Sites Profissionais para Advogados | Horizonte Fractal";
+    const title = "Site para advogado a partir de R$ 797 | Horizonte Fractal";
     const description =
-      "Sites profissionais para advogados e escritórios. Conheça os modelos Essencial e Profissional da Horizonte Fractal.";
-    const url = "https://horizontefractal.com.br/sites";
+      "Site para advogado e pequenos escritórios a partir de R$ 797. Apresente suas áreas de atuação, facilite o contato pelo WhatsApp e conheça os dois modelos.";
+    const url = "https://fractal-growth-engine.lovable.app/sites";
     return {
       meta: [
         { title },
@@ -17,9 +17,10 @@ export const Route = createFileRoute("/sites")({
         { property: "og:url", content: url },
         { property: "og:site_name", content: "Horizonte Fractal" },
         { property: "og:locale", content: "pt_BR" },
-        { name: "twitter:card", content: "summary" },
+        { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: description },
+        /* PREENCHER: og:image e twitter:image com a mesma imagem real da página, adequada ao público jurídico, em URL HTTPS absoluta e versão 1200×630. As imagens de IA e projetos de outros setores não representam esta oferta. */
       ],
       links: [{ rel: "canonical", href: url }],
     };
