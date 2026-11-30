@@ -1,0 +1,31 @@
+.section {
+  --commercial-photo-overlay: linear-gradient(
+    color-mix(in srgb, var(--background) 78%, transparent),
+    color-mix(in srgb, var(--background) 92%, transparent)
+  );
+  position: relative;
+  isolation: isolate;
+  background-color: var(--background);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--commercial-photo-overlay);
+}
