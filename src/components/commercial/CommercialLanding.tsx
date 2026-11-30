@@ -12,7 +12,6 @@ import { COMMERCIAL_WHATSAPP_URL } from "@/lib/commercial-sites";
 import type { QuoteModel } from "@/lib/commercial-quote";
 import { COMMERCIAL_PRICES, DELIVERY_TERMS, formatCommercialPrice } from "@/lib/commercial-offer";
 import { CommercialFAQ } from "./CommercialFAQ";
-import { CommercialResponsible } from "./CommercialResponsible";
 
 const container = "mx-auto max-w-6xl px-6";
 const section = "py-24 md:py-32";
@@ -167,5 +166,5 @@ function FinalCTA({ model, onModelChange }: { model: QuoteModel | ""; onModelCha
 
 export function CommercialLanding() {
   const [model, setModel] = useState<QuoteModel | "">("");
-   return <><a href="#conteudo-comercial" className="skip-link">Pular para o conteúdo</a><CommercialHeader /><main id="conteudo-comercial" className="min-h-dvh"><CommercialHero /><ProblemSection /><LawyerSitesSection onSelectModel={setModel} /><ProductComparison /><CommercialFAQ /><ConditionsSection /><ProcessSection /><DifferentialsSection /><AboutSection /><CommercialResponsible /><FinalCTA model={model} onModelChange={setModel} /></main><CommercialFooter /><div className="max-sm:[&_span]:animate-none motion-reduce:[&_span]:animate-none"><WhatsAppFloat href={COMMERCIAL_WHATSAPP_URL} label="Falar no WhatsApp" /></div></>;
+   return <><a href="#conteudo-comercial" className="skip-link">Pular para o conteúdo</a><CommercialHeader /><main id="conteudo-comercial" className="min-h-dvh"><CommercialHero /><ProblemSection /><LawyerSitesSection onSelectModel={setModel} /><ProductComparison /><CommercialFAQ /><ConditionsSection /><ProcessSection /><DifferentialsSection /><AboutSection /><FinalCTA model={model} onModelChange={setModel} /></main><CommercialFooter /><div className="max-sm:[&_span]:animate-none motion-reduce:[&_span]:animate-none"><WhatsAppFloat href={COMMERCIAL_WHATSAPP_URL} label="Falar no WhatsApp" /></div></>;
 }
