@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { COMMERCIAL_PRICES, DELIVERY_TERMS } from "./commercial-offer";
 
-test("o Essencial mantém o preço de R$ 797", () => {
-  assert.equal(COMMERCIAL_PRICES.essencial, 797);
+test("o Essencial mantém o preço de R$ 795", () => {
+  assert.equal(COMMERCIAL_PRICES.essencial, 795);
 });
 
 test("o Profissional mantém o preço de R$ 1.497", () => {

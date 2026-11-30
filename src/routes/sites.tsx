@@ -3,9 +3,9 @@ import { CommercialLanding } from "@/components/commercial/CommercialLanding";
 
 export const Route = createFileRoute("/sites")({
   head: () => {
-    const title = "Site para advogado a partir de R$ 797 | Horizonte Fractal";
+    const title = "Site para advogado a partir de R$ 795 | Horizonte Fractal";
     const description =
-      "Site para advogado e pequenos escritórios a partir de R$ 797. Apresente suas áreas de atuação, facilite o contato pelo WhatsApp e conheça os dois modelos.";
+      "Site para advogado e pequenos escritórios a partir de R$ 795. Apresente suas áreas de atuação, facilite o contato pelo WhatsApp e conheça os dois modelos.";
     const url = "https://fractal-growth-engine.lovable.app/sites";
     return {
       meta: [
