@@ -14,7 +14,7 @@ import { COMMERCIAL_PRICES, DELIVERY_TERMS, formatCommercialPrice } from "@/lib/
 import { CommercialFAQ } from "./CommercialFAQ";
 import justiceDark from "@/assets/justice-dark.webp.asset.json";
 import gavelBook from "@/assets/gavel-book.webp.asset.json";
-import justiceBronze from "@/assets/justice-bronze.webp.asset.json";
+import justiceScalesSword from "@/assets/justice-scales-sword.webp.asset.json";
 import backgroundStyles from "./CommercialBackgrounds.module.css";
 
 const container = "mx-auto max-w-6xl px-6";
@@ -171,7 +171,7 @@ function AboutSection() {
 }
 
 function FinalCTA({ model, onModelChange }: { model: QuoteModel | ""; onModelChange: (model: QuoteModel | "") => void }) {
-  return <section id="contato" className={`${backgroundStyles.section} ${section}`} aria-labelledby="contact-title"><SectionBackground src={justiceBronze.url} /><div className={`${container} text-center`}><Eyebrow>PRONTO PARA COMEÇAR?</Eyebrow><h2 id="contact-title" className={`${heading} mx-auto max-w-3xl`}>Solicite seu <span className="text-gradient">orçamento</span></h2><CommercialQuoteForm model={model} onModelChange={onModelChange} /></div></section>;
+  return <section id="contato" className={`${backgroundStyles.section} ${section}`} aria-labelledby="contact-title"><SectionBackground src={justiceScalesSword.url} /><div className={`${container} text-center`}><Eyebrow>PRONTO PARA COMEÇAR?</Eyebrow><h2 id="contact-title" className={`${heading} mx-auto max-w-3xl`}>Solicite seu <span className="text-gradient">orçamento</span></h2><CommercialQuoteForm model={model} onModelChange={onModelChange} /></div></section>;
 }
 
 export function CommercialLanding() {
