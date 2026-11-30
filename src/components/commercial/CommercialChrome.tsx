@@ -61,7 +61,7 @@ export function CommercialFooter() {
     <footer className="border-t border-border/60">
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div><Brand /><p className="mt-3 text-sm text-muted-foreground">Sites para advogados e pequenos escritórios.</p><a href="mailto:horizontefractal@gmail.com" className="mt-3 block break-all text-sm text-muted-foreground hover:text-foreground">horizontefractal@gmail.com</a>{/* PREENCHER: CNPJ e razão social reais; bloco oculto até confirmação. */}</div>
+          <div><Brand /><p className="mt-3 text-sm text-muted-foreground">Sites para advogados e pequenos escritórios.</p><a href="mailto:contato@horizontefractal.com.br" className="mt-3 block break-all text-sm text-muted-foreground hover:text-foreground">contato@horizontefractal.com.br</a>{/* PREENCHER: CNPJ e razão social reais; bloco oculto até confirmação. */}</div>
           <nav aria-label="Rodapé comercial" className="flex flex-wrap gap-x-6 gap-y-4 text-sm text-muted-foreground">
             {links.filter((link) => link.label !== "Sobre" && link.label !== "Contato").map((link) => <a key={link.href} href={link.href} className="link-underline hover:text-foreground">{link.label}</a>)}
             <a href={COMMERCIAL_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-foreground">Contato</a>

@@ -28,7 +28,7 @@ export function CtaFinal() {
             </a>
 
             <a
-              href="mailto:horizontefractal@gmail.com"
+              href="mailto:contato@horizontefractal.com.br"
               className="group inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-semibold text-foreground transition-transform hover:-translate-y-0.5"
             >
               <Mail className="h-4 w-4" />

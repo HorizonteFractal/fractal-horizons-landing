@@ -31,7 +31,7 @@ const serviceLinks = [
 const socials = [
   { Icon: Instagram, href: "https://www.instagram.com/horizontefractal.web/", label: "Instagram" },
   { Icon: Facebook, href: "https://www.facebook.com/profile.php?id=61590574383706", label: "Facebook" },
-  { Icon: Mail, href: "mailto:horizontefractal@gmail.com", label: "E-mail" },
+  { Icon: Mail, href: "mailto:contato@horizontefractal.com.br", label: "E-mail" },
   { Icon: MessageCircle, href: getWhatsAppUrl(), label: "WhatsApp" },
 ];
 
@@ -141,11 +141,11 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:horizontefractal@gmail.com"
+                  href="mailto:contato@horizontefractal.com.br"
                   className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-brand-orange/80 transition-colors group-hover:text-brand-orange" />
-                  <span className="link-underline">horizontefractal@gmail.com</span>
+                  <span className="link-underline">contato@horizontefractal.com.br</span>
                 </a>
               </li>
               <li className="inline-flex items-start gap-2 text-sm text-muted-foreground">
