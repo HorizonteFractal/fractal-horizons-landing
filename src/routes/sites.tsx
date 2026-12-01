@@ -22,7 +22,12 @@ export const Route = createFileRoute("/sites")({
         { name: "twitter:description", content: description },
         /* PREENCHER: og:image e twitter:image com a mesma imagem real da página, adequada ao público jurídico, em URL HTTPS absoluta e versão 1200×630. As imagens de IA e projetos de outros setores não representam esta oferta. */
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" },
+      ],
     };
   },
   component: CommercialLanding,

@@ -118,6 +118,53 @@
   --foreground: oklch(0.97 0.005 90);
 }
 
+/* Inherited only by /sites; institutional and privacy typography stay intact. */
+.commercial-theme {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --muted-foreground: color-mix(in oklab, oklch(0.7 0.01 90) 80%, var(--foreground));
+  --commercial-section-elevated: color-mix(in oklab, var(--background) 60%, var(--card));
+  --commercial-name-gradient: linear-gradient(110deg, var(--accent), var(--primary));
+  --commercial-logo-shadow: 0 0 16px color-mix(in oklab, var(--primary) 15%, transparent);
+  background-color: var(--background);
+}
+
+.commercial-theme .font-display,
+.commercial-theme :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.commercial-theme h1 {
+  line-height: 1.1;
+}
+
+.commercial-theme .commercial-logo {
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  box-shadow: var(--commercial-logo-shadow);
+}
+
+.commercial-theme .commercial-brand-name .text-gradient {
+  background-image: var(--commercial-name-gradient);
+}
+
+.commercial-theme .commercial-eyebrow {
+  display: block;
+  color: var(--accent);
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+}
+
+.commercial-theme #inicio .commercial-eyebrow {
+  margin-top: 2rem;
+}
+
+.commercial-theme main > section:is(:nth-of-type(2), :nth-of-type(4), #como-funciona, #sobre) {
+  background-color: var(--commercial-section-elevated);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

@@ -8,3 +8,4 @@
 - Keep confirmed commercial prices and delivery terms in the shared offer module with value-based tests; unconfirmed terms remain commented JSX so visitors never see invented conditions.
 - Keep the privacy notice in its own leaf route, linked from the commercial form and footer; it must describe the actual form, hosting, analytics and third-party embeds.
 - Keep commercial photo backgrounds in a scoped CSS module with decorative cover images; native loading priority and lazy loading preserve readability and avoid affecting the institutional design.
+- Scope commercial font and tonal overrides to the /sites wrapper and load its display font in the leaf head; this preserves institutional and privacy styling.

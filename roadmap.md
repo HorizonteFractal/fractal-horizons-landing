@@ -20,3 +20,7 @@
 - [x] Adicionar FAQ, responsável e espaços ocultos PREENCHER.
 - [x] Atualizar formulário, rodapé, privacidade e compartilhamento; imagem pendente por falta de foto adequada.
 - [x] Verificar navegação, formulário, acessibilidade e telas; listar pendências.
+
+## Harmonia visual /sites
+- [x] Harmonizar marca, tipografia comercial e tons sem mudar conteúdo ou página inicial.
+- [x] Verificar quatro larguras, contraste sobre fotos, acessibilidade e preservação do conteúdo; não publicar.

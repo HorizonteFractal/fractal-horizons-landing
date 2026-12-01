@@ -26,7 +26,7 @@ function SectionBackground({ src, priority = false }: { src: string; priority?: 
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <span className="text-xs font-medium uppercase tracking-normal text-brand-orange">{children}</span>;
+  return <span className="commercial-eyebrow text-xs font-medium uppercase text-brand-orange">{children}</span>;
 }
 
 function ProductAnchor() {
@@ -38,10 +38,11 @@ function CommercialHero() {
     <section id="inicio" className={`${backgroundStyles.section} relative pb-16 pt-36 md:pb-24 md:pt-40`}>
       <SectionBackground src={justiceDark.url} priority />
       <div className={`${container} text-center`}>
-        <img src="/horizonte-fractal-logo.png" alt="" aria-hidden="true" width={160} height={160} decoding="async" className="mx-auto h-32 w-32 rounded-xl md:h-40 md:w-40" />
-        <p className="mx-auto mt-3 max-w-4xl font-display text-5xl font-bold tracking-normal text-foreground max-[340px]:text-4xl sm:text-6xl md:text-7xl">Horizonte <span className="text-gradient">Fractal</span></p>
+        <img src="/horizonte-fractal-logo.png" alt="" aria-hidden="true" width={88} height={88} decoding="async" className="commercial-logo mx-auto h-[72px] w-[72px] md:h-[88px] md:w-[88px]" />
+        <p className="commercial-brand-name mx-auto mt-4 max-w-4xl font-display text-3xl font-semibold text-foreground md:text-4xl">Horizonte <span className="text-gradient">Fractal</span></p>
+        <span aria-hidden="true" className="mx-auto mt-6 block h-px w-12 bg-primary/60" />
         <Eyebrow>SITES PROFISSIONAIS PARA ADVOGADOS E ESCRITÓRIOS</Eyebrow>
-        <h1 className="mx-auto mt-5 max-w-4xl font-display text-5xl font-bold tracking-normal max-[340px]:text-4xl sm:text-6xl md:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>
+        <h1 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>
         <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">Apresente suas áreas de atuação e facilite o contato para a primeira consulta pelo WhatsApp. Um site com SEO básico para apoiar a visibilidade do escritório e a captação de clientes, sem promessa de posição no Google ou de resultados.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3"><CommercialContact /><ProductAnchor /></div>
       </div>
@@ -83,7 +84,7 @@ function ProductCard({ product }: { product: typeof products[number] }) {
       <p className="mt-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">{product.audience}</p>
       <h3 className="mt-2 text-2xl tracking-normal md:text-3xl">{product.title}</h3>
       <p className="mt-4 text-sm text-muted-foreground">{product.description}</p>
-       <p className="mt-8 font-display text-5xl font-semibold text-foreground">{formatCommercialPrice(product.price)}</p>
+       <p className="mt-8 font-display text-4xl font-semibold text-foreground sm:text-5xl">{formatCommercialPrice(product.price)}</p>
        {/* PREENCHER: parcelamento real de cada plano — quantidade de parcelas, valor, juros e meio de pagamento; linha opcional oculta enquanto não confirmado. */}
        {/* PREENCHER: número de seções/páginas e quantidade de áreas de atuação de cada plano; não inferir limites a partir das demonstrações. */}
        {/* PREENCHER: inclusão e limites por plano de FAQ, equipe, mapa, depoimentos, Google Meu Negócio e revisões; as demonstrações não definem o escopo contratado. */}
@@ -176,5 +177,5 @@ function FinalCTA({ model, onModelChange }: { model: QuoteModel | ""; onModelCha
 
 export function CommercialLanding() {
   const [model, setModel] = useState<QuoteModel | "">("");
-   return <><a href="#conteudo-comercial" className="skip-link">Pular para o conteúdo</a><CommercialHeader /><main id="conteudo-comercial" className="min-h-dvh"><CommercialHero /><ProblemSection /><LawyerSitesSection onSelectModel={setModel} /><ProductComparison /><CommercialFAQ /><ConditionsSection /><ProcessSection /><DifferentialsSection /><AboutSection /><FinalCTA model={model} onModelChange={setModel} /></main><CommercialFooter /><div className="max-sm:[&_span]:animate-none motion-reduce:[&_span]:animate-none"><WhatsAppFloat href={COMMERCIAL_WHATSAPP_URL} label="Falar no WhatsApp" /></div></>;
+   return <div className="commercial-theme"><a href="#conteudo-comercial" className="skip-link">Pular para o conteúdo</a><CommercialHeader /><main id="conteudo-comercial" className="min-h-dvh"><CommercialHero /><ProblemSection /><LawyerSitesSection onSelectModel={setModel} /><ProductComparison /><CommercialFAQ /><ConditionsSection /><ProcessSection /><DifferentialsSection /><AboutSection /><FinalCTA model={model} onModelChange={setModel} /></main><CommercialFooter /><div className="max-sm:[&_span]:animate-none motion-reduce:[&_span]:animate-none"><WhatsAppFloat href={COMMERCIAL_WHATSAPP_URL} label="Falar no WhatsApp" /></div></div>;
 }
