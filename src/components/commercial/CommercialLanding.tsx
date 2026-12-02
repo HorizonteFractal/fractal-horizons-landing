@@ -39,11 +39,11 @@ function CommercialHero() {
     <section id="inicio" className={`${backgroundStyles.section} relative pb-16 pt-36 md:pb-24 md:pt-40`}>
       <SectionBackground src={justiceDark.url} priority />
       <div className={`${container} text-center`}>
-        <CommercialLogo className="mx-auto h-[72px] w-[72px] md:h-[88px] md:w-[88px]" />
-        <p className="commercial-brand-name mx-auto mt-4 max-w-4xl font-display text-3xl font-semibold text-foreground md:text-4xl">Horizonte <span className="text-gradient">Fractal</span></p>
-        <span aria-hidden="true" className="mx-auto mt-6 block h-px w-12 bg-primary/60" />
+        <CommercialLogo className="mx-auto h-[94px] w-[94px] md:h-[114px] md:w-[114px]" />
+        <p className="commercial-brand-name mx-auto mt-[20.8px] max-w-4xl font-display font-semibold text-foreground"><span className="commercial-brand-label">Horizonte <span className="text-gradient">Fractal</span></span></p>
+        <span aria-hidden="true" className="mx-auto mt-[31.2px] block h-px w-[62px] bg-primary/60" />
         <Eyebrow>SITES PROFISSIONAIS PARA ADVOGADOS E ESCRITÓRIOS</Eyebrow>
-        <h1 className="mx-auto mt-5 max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>
+        <h1 className="mx-auto mt-[26px] max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>
         <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">Apresente suas áreas de atuação e facilite o contato para a primeira consulta pelo WhatsApp. Um site com SEO básico para apoiar a visibilidade do escritório e a captação de clientes, sem promessa de posição no Google ou de resultados.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3"><CommercialContact /><ProductAnchor /></div>
       </div>

@@ -175,7 +175,37 @@
 }
 
 .commercial-theme #inicio .commercial-eyebrow {
-  margin-top: 2rem;
+  margin-top: 41.6px;
+  font-size: 0.975rem;
+}
+
+.commercial-theme #inicio .commercial-brand-name {
+  font-size: 39px;
+  letter-spacing: 0.12em;
+}
+
+.commercial-theme #inicio .commercial-brand-label {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 0.12em;
+}
+
+@media (min-width: 768px) {
+  .commercial-theme #inicio .commercial-brand-name {
+    font-size: 47px;
+  }
+}
+
+@media (max-width: 479px) {
+  .commercial-theme #inicio .commercial-brand-name {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 359px) {
+  .commercial-theme #inicio .commercial-brand-name {
+    font-size: 24px;
+  }
 }
 
 .commercial-theme main > section:is(:nth-of-type(2), :nth-of-type(4), #como-funciona, #sobre) {
