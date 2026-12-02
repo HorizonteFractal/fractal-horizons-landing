@@ -3,6 +3,7 @@ import { Menu, X, ArrowRight, ArrowUp, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { COMMERCIAL_INSTAGRAM_URL, COMMERCIAL_WHATSAPP_URL } from "@/lib/commercial-sites";
 import { Link } from "@tanstack/react-router";
+import { CommercialLogo } from "./CommercialLogo";
 
 const links = [
   { label: "Início", href: "#inicio" },
@@ -25,7 +26,7 @@ export function CommercialContact({ children = "Quero meu site", className = "",
 function Brand() {
   return (
     <a href="#inicio" aria-label="Horizonte Fractal — início" className="flex min-w-0 items-center gap-2.5">
-      <img src="/horizonte-fractal-logo.png" alt="" aria-hidden="true" width={36} height={36} decoding="async" className="commercial-logo h-7 w-7 shrink-0 sm:h-9 sm:w-9" />
+      <CommercialLogo className="h-7 w-7 sm:h-9 sm:w-9" />
       <span className="commercial-brand-name font-display text-xs font-semibold text-foreground/90 sm:text-sm">Horizonte <span className="text-gradient">Fractal</span></span>
     </a>
   );

@@ -16,6 +16,7 @@ import justiceDark from "@/assets/justice-dark.webp.asset.json";
 import gavelBook from "@/assets/gavel-book.webp.asset.json";
 import justiceScalesSword from "@/assets/justice-scales-sword.webp.asset.json";
 import backgroundStyles from "./CommercialBackgrounds.module.css";
+import { CommercialLogo } from "./CommercialLogo";
 
 const container = "mx-auto max-w-6xl px-6";
 const section = "py-24 md:py-32";
@@ -38,7 +39,7 @@ function CommercialHero() {
     <section id="inicio" className={`${backgroundStyles.section} relative pb-16 pt-36 md:pb-24 md:pt-40`}>
       <SectionBackground src={justiceDark.url} priority />
       <div className={`${container} text-center`}>
-        <img src="/horizonte-fractal-logo.png" alt="" aria-hidden="true" width={88} height={88} decoding="async" className="commercial-logo mx-auto h-[72px] w-[72px] md:h-[88px] md:w-[88px]" />
+        <CommercialLogo className="mx-auto h-[72px] w-[72px] md:h-[88px] md:w-[88px]" />
         <p className="commercial-brand-name mx-auto mt-4 max-w-4xl font-display text-3xl font-semibold text-foreground md:text-4xl">Horizonte <span className="text-gradient">Fractal</span></p>
         <span aria-hidden="true" className="mx-auto mt-6 block h-px w-12 bg-primary/60" />
         <Eyebrow>SITES PROFISSIONAIS PARA ADVOGADOS E ESCRITÓRIOS</Eyebrow>

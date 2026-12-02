@@ -141,9 +141,26 @@
 }
 
 .commercial-theme .commercial-logo {
-  border-radius: 50%;
-  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
   box-shadow: var(--commercial-logo-shadow);
+}
+
+.commercial-theme .commercial-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent);
+  pointer-events: none;
+}
+
+.commercial-theme .commercial-logo-artwork {
+  inset: 2px;
+}
+
+.commercial-theme .commercial-logo-artwork img {
+  /* Alpha-contour ellipse: center (1012.083, 972.765), radii (939.424, 945.580)
+     in the 2000px source. Normalize its slight oval and asymmetric margins. */
+  transform: translate(-0.6431%, 1.4401%) scale(1.064483, 1.057551);
 }
 
 .commercial-theme .commercial-brand-name .text-gradient {

@@ -24,3 +24,7 @@
 ## Harmonia visual /sites
 - [x] Harmonizar marca, tipografia comercial e tons sem mudar conteúdo ou página inicial.
 - [x] Verificar quatro larguras, contraste sobre fotos, acessibilidade e preservação do conteúdo; não publicar.
+
+## Anel do logotipo /sites
+- [x] Medir transparência, centro e contorno do PNG; corrigir apenas a apresentação comercial compartilhada.
+- [x] Verificar recortes em 1x/2x e medir o anel nos três locais e tamanhos solicitados; não publicar.
