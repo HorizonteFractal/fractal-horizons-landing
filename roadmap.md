@@ -28,3 +28,7 @@
 ## Anel do logotipo /sites
 - [x] Medir transparência, centro e contorno do PNG; corrigir apenas a apresentação comercial compartilhada.
 - [x] Verificar recortes em 1x/2x e medir o anel nos três locais e tamanhos solicitados; não publicar.
+
+## Apresentação comercial dos planos
+- [x] Atualizar benefícios, descrições e comparação sem mudar preços ou funcionalidades.
+- [ ] Verificar testes, links, foco e quatro larguras; não publicar.

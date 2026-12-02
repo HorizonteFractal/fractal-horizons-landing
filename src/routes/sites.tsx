@@ -5,7 +5,7 @@ export const Route = createFileRoute("/sites")({
   head: () => {
     const title = "Site para advogado a partir de R$ 795 | Horizonte Fractal";
     const description =
-      "Site para advogado e pequenos escritórios a partir de R$ 795. Apresente suas áreas de atuação, facilite o contato pelo WhatsApp e conheça os dois modelos.";
+      "Site Essencial por R$ 795 e Profissional por R$ 1.497: perfil, áreas de atuação e contato, ou estrutura institucional ampliada com equipe, FAQ e artigos.";
     const url = "https://fractal-growth-engine.lovable.app/sites";
     return {
       meta: [

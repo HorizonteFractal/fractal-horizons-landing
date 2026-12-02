@@ -10,7 +10,7 @@ import { CommercialQuoteForm } from "./CommercialQuoteForm";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
 import { COMMERCIAL_WHATSAPP_URL } from "@/lib/commercial-sites";
 import type { QuoteModel } from "@/lib/commercial-quote";
-import { COMMERCIAL_PRICES, DELIVERY_TERMS, formatCommercialPrice } from "@/lib/commercial-offer";
+import { COMMERCIAL_PRICES, COMMERCIAL_COMPARISON, DELIVERY_TERMS, formatCommercialPrice } from "@/lib/commercial-offer";
 import { CommercialFAQ } from "./CommercialFAQ";
 import justiceDark from "@/assets/justice-dark.webp.asset.json";
 import gavelBook from "@/assets/gavel-book.webp.asset.json";
@@ -71,25 +71,27 @@ function ProblemSection() {
 }
 
 const products = [
-  { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, title: "Sua atuação e seu contato em um só lugar.", description: "Apresente seus serviços jurídicos e ofereça um caminho direto para a primeira conversa pelo WhatsApp.", price: COMMERCIAL_PRICES.essencial, url: ESSENCIAL_SITE_URL, features: ["Design profissional", "Layout para computador e celular", "Apresentação dos serviços jurídicos", "Integração com WhatsApp", "SEO básico", "Publicação do site"] },
-  { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para advogados e escritórios", highlight: true, title: "Apresente também a identidade do escritório.", description: "Além dos serviços jurídicos e do WhatsApp, inclui uma seção institucional para apresentar o escritório.", price: COMMERCIAL_PRICES.profissional, url: PROFISSIONAL_SITE_URL, features: ["Seção institucional do escritório", "Apresentação dos serviços jurídicos", "Design profissional", "Layout para computador e celular", "Integração com WhatsApp", "SEO básico", "Publicação do site"] },
+  { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, description: ["Sua presença profissional na internet, com tudo o que importa.", "Um site moderno para apresentar sua trajetória, destacar suas áreas de atuação e facilitar o primeiro contato com seus clientes."], price: COMMERCIAL_PRICES.essencial, url: ESSENCIAL_SITE_URL, features: ["Perfil profissional e registro OAB.", "Apresentação das áreas de atuação.", "Diferenciais do atendimento.", "Etapas do atendimento jurídico.", "Formulário de contato.", "Integração com WhatsApp.", "Design responsivo.", "SEO básico.", "Publicação do site."] },
+  { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para escritórios e estruturas jurídicas", highlight: true, description: ["Uma presença institucional completa para transmitir autoridade e fortalecer sua marca.", "Uma estrutura digital ampliada para apresentar o escritório, sua equipe, sua experiência, seus diferenciais e seu conhecimento jurídico."], price: COMMERCIAL_PRICES.profissional, url: PROFISSIONAL_SITE_URL, features: ["Página institucional do escritório.", "Apresentação da equipe jurídica.", "Seção de experiência e indicadores institucionais.", "Reconhecimentos e qualificações profissionais.", "Depoimentos de clientes.", "Perguntas frequentes (FAQ).", "Blog ou seção de artigos jurídicos.", "Formulário ampliado de captação.", "Chamadas estratégicas para agendamento.", "Navegação institucional ampliada."] },
 ];
 
 function ProductCard({ product }: { product: typeof products[number] }) {
   return (
-    <Card className={`relative flex h-full flex-col rounded-2xl p-7 md:p-10 ${product.highlight ? "border border-brand-orange/50 bg-sunset/10" : "glass"}`}>
+    <Card className={`commercial-product-card relative flex h-full min-w-0 flex-col rounded-2xl p-6 sm:p-7 lg:p-10 ${product.highlight ? "border border-brand-orange/50 bg-sunset/10" : "glass"}`}>
       <div className="flex flex-wrap items-center gap-3">
         <Badge variant="outline" className="rounded-full border-brand-orange/40 px-3 py-1 text-brand-orange">{product.badge}</Badge>
-        {product.highlight && <Badge className="rounded-full bg-sunset px-3 py-1 text-primary-foreground">Recomendado</Badge>}
+        {product.highlight && <Badge className="rounded-full bg-sunset px-3 py-1 text-primary-foreground">RECOMENDADO</Badge>}
       </div>
-      <p className="mt-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">{product.audience}</p>
-      <h3 className="mt-2 text-2xl tracking-normal md:text-3xl">{product.title}</h3>
-      <p className="mt-4 text-sm text-muted-foreground">{product.description}</p>
+      <p className="mt-6 text-sm font-medium text-muted-foreground md:min-h-10">{product.audience}</p>
+      <h3 className="mt-2 text-2xl tracking-normal md:text-3xl">{product.name}</h3>
+      <div className="mt-4 space-y-3 text-sm text-muted-foreground md:min-h-48 lg:min-h-36">{product.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
        <p className="mt-8 font-display text-4xl font-semibold text-foreground sm:text-5xl">{formatCommercialPrice(product.price)}</p>
        {/* PREENCHER: parcelamento real de cada plano — quantidade de parcelas, valor, juros e meio de pagamento; linha opcional oculta enquanto não confirmado. */}
-       {/* PREENCHER: número de seções/páginas e quantidade de áreas de atuação de cada plano; não inferir limites a partir das demonstrações. */}
-       {/* PREENCHER: inclusão e limites por plano de FAQ, equipe, mapa, depoimentos, Google Meu Negócio e revisões; as demonstrações não definem o escopo contratado. */}
-      <ul className="mb-8 mt-8 space-y-3">{product.features.map((feature) => <li key={feature} className="flex items-start gap-2.5 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange" aria-hidden="true" /><span>{feature}</span></li>)}</ul>
+       {/* Quantidades e limites não informados não são inferidos das demonstrações. */}
+      <div className="mb-8 mt-8">
+        {product.highlight && <p className="mb-4 text-sm font-semibold text-brand-orange">Tudo do Essencial, mais:</p>}
+        <ul className="space-y-4">{product.features.map((feature) => <li key={feature} className="flex items-start gap-2.5 text-sm leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-brand-orange" aria-hidden="true" /><span>{feature}</span></li>)}</ul>
+      </div>
       <Button asChild className="mt-auto h-auto w-full rounded-full bg-sunset px-4 py-3 text-sm font-semibold shadow-soft"><a href={product.url} target="_blank" rel="noopener noreferrer">Ver {product.name}<ArrowRight aria-hidden="true" /></a></Button>
     </Card>
   );
@@ -105,24 +107,18 @@ function LawyerSitesSection({ onSelectModel }: { onSelectModel: (model: QuoteMod
   );
 }
 
-const comparison = [
-  ["Para quem", "Advogado autônomo", "Advogado ou escritório"],
-  ["Seção institucional do escritório", "—", "✓"],
-];
-
 function ComparisonValue({ value }: { value: string }) {
-  if (value === "✓") return <span className="inline-flex text-brand-orange"><Check className="h-5 w-5" aria-hidden="true" /><span className="sr-only">Incluído</span></span>;
-  if (value === "—") return <span className="inline-flex text-muted-foreground"><Minus className="h-5 w-5" aria-hidden="true" /><span className="sr-only">Não incluído</span></span>;
+  if (value === "Sim") return <span className="inline-flex text-brand-orange"><Check className="h-5 w-5" aria-hidden="true" /><span className="sr-only">Incluído</span></span>;
+  if (value === "Não") return <span className="inline-flex text-muted-foreground"><Minus className="h-5 w-5" aria-hidden="true" /><span className="sr-only">Não incluído</span></span>;
   return <>{value}</>;
 }
 
 function ProductComparison() {
   return (
     <section className={section} aria-labelledby="comparison-title"><div className={container}>
-       <div className="mx-auto max-w-3xl text-center"><Eyebrow>QUAL MODELO É PARA VOCÊ?</Eyebrow><h2 id="comparison-title" className={heading}>O que muda entre os dois planos?</h2><p className="mt-5 text-muted-foreground">Os dois incluem apresentação dos serviços jurídicos, WhatsApp, layout para computador e celular, SEO básico e publicação. O Profissional acrescenta a seção institucional do escritório.</p></div>
-       {/* PREENCHER: linhas comparativas de páginas/seções, áreas de atuação, FAQ, equipe, mapa, depoimentos, Google Meu Negócio e revisões somente após confirmar inclusão e quantidades por plano. */}
-      <table className="mt-14 hidden w-full text-left text-sm md:table"><caption className="sr-only">Comparação entre Site Essencial e Site Profissional</caption><thead><tr className="border-b border-border"><th scope="col" className="px-5 py-5 font-medium text-muted-foreground">Característica</th><th scope="col" className="px-5 py-5 font-display text-lg font-semibold">Essencial</th><th scope="col" className="px-5 py-5 font-display text-lg font-semibold text-brand-orange">Profissional</th></tr></thead><tbody>{comparison.map(([label, essential, professional]) => <tr key={label} className="border-b border-border/60"><th scope="row" className="px-5 py-4 font-normal text-muted-foreground">{label}</th><td className="px-5 py-4"><ComparisonValue value={essential} /></td><td className="px-5 py-4"><ComparisonValue value={professional} /></td></tr>)}</tbody></table>
-      <div className="mt-10 grid gap-6 md:hidden">{["Essencial", "Profissional"].map((name, index) => <Card key={name} className="rounded-2xl glass p-6"><h3 className="text-xl tracking-normal">{name}</h3><dl className="mt-5">{comparison.map((row) => <div key={row[0]} className="grid grid-cols-2 gap-3 border-t border-border py-3 text-sm"><dt className="text-muted-foreground">{row[0]}</dt><dd><ComparisonValue value={row[index + 1]} /></dd></div>)}</dl></Card>)}</div>
+       <div className="mx-auto max-w-3xl text-center"><Eyebrow>QUAL MODELO É PARA VOCÊ?</Eyebrow><h2 id="comparison-title" className={heading}>O que muda entre os dois planos?</h2><p className="mt-5 text-muted-foreground">O Essencial reúne perfil profissional, áreas de atuação, diferenciais e etapas do atendimento, formulário de contato, WhatsApp, design responsivo, SEO básico e publicação. O Profissional inclui tudo do Essencial e amplia a apresentação do escritório com equipe, experiência e indicadores institucionais, reconhecimentos, qualificações, depoimentos, FAQ e estrutura de blog ou artigos, além de formulário ampliado, chamadas para agendamento e navegação institucional ampliada.</p></div>
+      <table className="mt-14 hidden w-full text-left text-sm md:table"><caption className="sr-only">Comparação entre Site Essencial e Site Profissional</caption><thead><tr className="border-b border-border"><th scope="col" className="px-5 py-5 font-medium text-muted-foreground">Recurso</th><th scope="col" className="px-5 py-5 font-display text-lg font-semibold">Essencial</th><th scope="col" className="px-5 py-5 font-display text-lg font-semibold text-brand-orange">Profissional</th></tr></thead><tbody>{COMMERCIAL_COMPARISON.map((row) => <tr key={row.label} className="border-b border-border/60"><th scope="row" className="px-5 py-4 font-normal text-muted-foreground">{row.label}</th><td className="px-5 py-4"><ComparisonValue value={row.essencial} /></td><td className="px-5 py-4"><ComparisonValue value={row.profissional} /></td></tr>)}</tbody></table>
+      <div className="mt-10 grid gap-6 md:hidden">{(["essencial", "profissional"] as const).map((model) => <Card key={model} className="min-w-0 rounded-2xl glass p-6"><h3 className="text-xl tracking-normal">{model === "essencial" ? "Essencial" : "Profissional"}</h3><dl className="mt-5">{COMMERCIAL_COMPARISON.map((row) => <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 border-t border-border py-3 text-sm"><dt className="text-muted-foreground">{row.label}</dt><dd><ComparisonValue value={row[model]} /></dd></div>)}</dl></Card>)}</div>
       <div className="mt-10 flex justify-center"><CommercialContact className="whitespace-normal text-center">Ainda está em dúvida? Fale conosco</CommercialContact></div>
     </div></section>
   );
