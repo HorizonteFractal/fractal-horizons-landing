@@ -121,6 +121,10 @@
 /* Inherited only by /sites; institutional and privacy typography stay intact. */
 .commercial-theme {
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --muted-foreground: color-mix(in oklab, oklch(0.7 0.01 90) 80%, var(--foreground));
+  --commercial-section-elevated: color-mix(in oklab, var(--background) 60%, var(--card));
+  --commercial-name-gradient: linear-gradient(110deg, var(--accent), var(--primary));
+  --commercial-logo-shadow: 0 0 16px color-mix(in oklab, var(--primary) 15%, transparent);
   background-color: var(--background);
 }
 
@@ -134,6 +138,10 @@
 
 .commercial-theme h1 {
   line-height: 1.1;
+}
+
+.commercial-theme .commercial-logo {
+  box-shadow: var(--commercial-logo-shadow);
 }
 
 .commercial-theme .commercial-logo::after {
@@ -155,8 +163,13 @@
   transform: translate(-0.6431%, 1.4401%) scale(1.064483, 1.057551);
 }
 
+.commercial-theme .commercial-brand-name .text-gradient {
+  background-image: var(--commercial-name-gradient);
+}
+
 .commercial-theme .commercial-eyebrow {
   display: block;
+  color: var(--accent);
   line-height: 1.6;
   letter-spacing: 0.2em;
 }
@@ -193,6 +206,10 @@
   .commercial-theme #inicio .commercial-brand-name {
     font-size: 24px;
   }
+}
+
+.commercial-theme main > section:is(:nth-of-type(2), :nth-of-type(4), #como-funciona, #sobre) {
+  background-color: var(--commercial-section-elevated);
 }
 
 @layer base {
