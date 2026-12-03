@@ -1,25 +1,11 @@
 .section {
   --commercial-photo-overlay: linear-gradient(
-    color-mix(in srgb, var(--background) 68%, transparent),
-    color-mix(in srgb, var(--background) 88%, transparent)
+    color-mix(in srgb, var(--background) 78%, transparent),
+    color-mix(in srgb, var(--background) 92%, transparent)
   );
   position: relative;
   isolation: isolate;
   background-color: var(--background);
-}
-
-.section[id="inicio"] {
-  --commercial-photo-overlay: linear-gradient(
-    color-mix(in srgb, var(--background) 58%, transparent),
-    color-mix(in srgb, var(--background) 88%, transparent)
-  );
-}
-
-.section[id="contato"] {
-  --commercial-photo-overlay: linear-gradient(
-    color-mix(in srgb, var(--background) 76%, transparent),
-    color-mix(in srgb, var(--background) 88%, transparent)
-  );
 }
 
 .background {
