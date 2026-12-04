@@ -23,6 +23,7 @@ export const Route = createFileRoute("/sites")({
         /* PREENCHER: og:image e twitter:image com a mesma imagem real da página, adequada ao público jurídico, em URL HTTPS absoluta e versão 1200×630. As imagens de IA e projetos de outros setores não representam esta oferta. */
       ],
       links: [
+        { rel: "preload", as: "image", href: "/images/justice-dark.webp", fetchpriority: "high" },
         { rel: "canonical", href: url },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

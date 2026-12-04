@@ -12,9 +12,6 @@ import { COMMERCIAL_WHATSAPP_URL } from "@/lib/commercial-sites";
 import type { QuoteModel } from "@/lib/commercial-quote";
 import { COMMERCIAL_PRICES, COMMERCIAL_COMPARISON, DELIVERY_TERMS, formatCommercialPrice } from "@/lib/commercial-offer";
 import { CommercialFAQ } from "./CommercialFAQ";
-import justiceDark from "@/assets/justice-dark.webp.asset.json";
-import gavelBook from "@/assets/gavel-book.webp.asset.json";
-import justiceScalesSword from "@/assets/justice-scales-sword.webp.asset.json";
 import backgroundStyles from "./CommercialBackgrounds.module.css";
 import { CommercialLogo } from "./CommercialLogo";
 
@@ -23,7 +20,7 @@ const section = "py-24 md:py-32";
 const heading = "mt-3 font-display text-4xl font-semibold tracking-normal md:text-5xl";
 
 function SectionBackground({ src, priority = false }: { src: string; priority?: boolean }) {
-  return <div className={backgroundStyles.background} aria-hidden="true"><img src={src} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "low"} decoding="async" /></div>;
+  return <div className={backgroundStyles.background} aria-hidden="true"><img src={src} alt="" width={1920} height={1280} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "low"} decoding="async" /></div>;
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -37,7 +34,7 @@ function ProductAnchor() {
 function CommercialHero() {
   return (
     <section id="inicio" className={`${backgroundStyles.section} relative pb-16 pt-36 md:pb-24 md:pt-40`}>
-      <SectionBackground src={justiceDark.url} priority />
+      <SectionBackground src="/images/justice-dark.webp" priority />
       <div className={`${container} text-center`}>
         <CommercialLogo className="mx-auto h-[94px] w-[94px] md:h-[114px] md:w-[114px]" />
         <p className="commercial-brand-name mx-auto mt-[20.8px] max-w-4xl font-display font-semibold text-foreground"><span className="commercial-brand-label">Horizonte <span className="text-gradient">Fractal</span></span></p>
@@ -132,7 +129,7 @@ function ConditionsSection() {
   ];
   return (
     <section id="condicoes" className={`${backgroundStyles.section} ${section} border-t border-border/60`} aria-labelledby="conditions-title">
-      <SectionBackground src={gavelBook.url} />
+      <SectionBackground src="/images/gavel-book.webp" />
       <div className={container}>
         <div className="mx-auto max-w-3xl text-center"><Eyebrow>ESCOPO E CONDIÇÕES</Eyebrow><h2 id="conditions-title" className={heading}>Tudo esclarecido antes de começar.</h2><p className="mt-5 text-muted-foreground">Sem surpresas: você sabe exatamente o que recebe em cada modelo.</p></div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">{items.map(({ Icon, title, text }) => <Card key={title} className="rounded-2xl glass p-7"><Icon className="h-6 w-6 text-brand-orange" aria-hidden="true" /><h3 className="mt-6 text-xl tracking-normal">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></Card>)}</div>
@@ -169,7 +166,7 @@ function AboutSection() {
 }
 
 function FinalCTA({ model, onModelChange }: { model: QuoteModel | ""; onModelChange: (model: QuoteModel | "") => void }) {
-  return <section id="contato" className={`${backgroundStyles.section} ${section}`} aria-labelledby="contact-title"><SectionBackground src={justiceScalesSword.url} /><div className={`${container} text-center`}><Eyebrow>PRONTO PARA COMEÇAR?</Eyebrow><h2 id="contact-title" className={`${heading} mx-auto max-w-3xl`}>Solicite seu <span className="text-gradient">orçamento</span></h2><CommercialQuoteForm model={model} onModelChange={onModelChange} /></div></section>;
+  return <section id="contato" className={`${backgroundStyles.section} ${section}`} aria-labelledby="contact-title"><SectionBackground src="/images/justice-scales-sword.webp" /><div className={`${container} text-center`}><Eyebrow>PRONTO PARA COMEÇAR?</Eyebrow><h2 id="contact-title" className={`${heading} mx-auto max-w-3xl`}>Solicite seu <span className="text-gradient">orçamento</span></h2><CommercialQuoteForm model={model} onModelChange={onModelChange} /></div></section>;
 }
 
 export function CommercialLanding() {

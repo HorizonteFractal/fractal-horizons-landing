@@ -124,7 +124,7 @@
   --muted-foreground: color-mix(in oklab, oklch(0.7 0.01 90) 80%, var(--foreground));
   --commercial-section-elevated: color-mix(in oklab, var(--background) 60%, var(--card));
   --commercial-name-gradient: linear-gradient(110deg, var(--accent), var(--primary));
-  --commercial-heading-gradient: linear-gradient(100deg, oklch(0.98 0.005 90) 0%, oklch(0.94 0.08 86) 50%, oklch(0.86 0.12 84) 100%);
+  --commercial-heading-gradient: linear-gradient(100deg, var(--foreground) 0%, var(--accent) 50%, var(--primary) 100%);
   --commercial-logo-shadow: 0 0 16px color-mix(in oklab, var(--primary) 15%, transparent);
   background-color: var(--background);
 }
@@ -170,6 +170,7 @@
 
 .commercial-theme :is(h1, h2) .text-gradient {
   background-image: var(--commercial-heading-gradient);
+  font-weight: 700;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
