@@ -36,8 +36,8 @@ function CommercialHero() {
     <section id="inicio" className={`${backgroundStyles.section} relative pb-16 pt-36 md:pb-24 md:pt-40`}>
       <SectionBackground src="/images/justice-dark.webp" priority />
       <div className={`${container} text-center`}>
-        <CommercialLogo className="mx-auto h-[94px] w-[94px] md:h-[114px] md:w-[114px]" />
-        <p className="commercial-brand-name mx-auto mt-[20.8px] max-w-4xl font-display font-semibold text-foreground"><span className="commercial-brand-label">Horizonte <span className="text-gradient">Fractal</span></span></p>
+        <CommercialLogo className="mx-auto h-[120px] w-[120px] sm:h-[132px] sm:w-[132px] md:h-[160px] md:w-[160px]" />
+        <p className="commercial-brand-name mx-auto mt-[29.1px] max-w-4xl font-display text-foreground"><span className="commercial-brand-label"><span>Horizonte</span>{" "}<span className="text-gradient">Fractal</span></span></p>
         <span aria-hidden="true" className="mx-auto mt-[31.2px] block h-px w-[62px] bg-primary/60" />
         <Eyebrow>SITES PROFISSIONAIS PARA ADVOGADOS E ESCRITÓRIOS</Eyebrow>
         <h1 className="mx-auto mt-[26px] max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>

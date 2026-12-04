@@ -189,7 +189,8 @@
 }
 
 .commercial-theme #inicio .commercial-brand-name {
-  font-size: 39px;
+  font-size: 42px;
+  font-weight: 800;
   letter-spacing: 0.12em;
 }
 
@@ -199,21 +200,26 @@
   padding-left: 0.12em;
 }
 
+@media (min-width: 640px) {
+  .commercial-theme #inicio .commercial-brand-name {
+    font-size: 50px;
+  }
+}
+
 @media (min-width: 768px) {
   .commercial-theme #inicio .commercial-brand-name {
-    font-size: 47px;
+    font-size: 60px;
   }
 }
 
-@media (max-width: 479px) {
-  .commercial-theme #inicio .commercial-brand-name {
-    font-size: 29px;
+@media (max-width: 639px) {
+  .commercial-theme #inicio .commercial-brand-label {
+    padding-left: 0;
   }
-}
 
-@media (max-width: 359px) {
-  .commercial-theme #inicio .commercial-brand-name {
-    font-size: 24px;
+  .commercial-theme #inicio .commercial-brand-label > span {
+    display: block;
+    padding-left: 0.12em;
   }
 }
 
