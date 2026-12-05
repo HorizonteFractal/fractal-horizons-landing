@@ -17,6 +17,7 @@ const quickLinks = [
   { label: "Cases", href: "#projetos" },
   { label: "Resultados", href: "#resultados" },
   { label: "Contato", href: "#contato" },
+  { label: "Política de Privacidade", href: "/privacidade" },
 ];
 
 const serviceLinks = [
