@@ -25,9 +25,6 @@ export const Route = createFileRoute("/sites")({
       links: [
         { rel: "preload", as: "image", href: "/images/justice-dark.webp", fetchpriority: "high" },
         { rel: "canonical", href: url },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&display=swap" },
       ],
     };
   },

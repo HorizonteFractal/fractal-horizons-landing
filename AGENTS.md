@@ -10,5 +10,5 @@
 - Keep the privacy notice in its own leaf route, linked from the commercial form and footer; it must describe the actual form, hosting, analytics and third-party embeds.
 - Keep commercial photo backgrounds in a scoped CSS module with decorative cover images; native loading priority and lazy loading preserve readability and avoid affecting the institutional design.
 - Serve commercial background WebP files from absolute `/images/` paths in `public/images`; external hosting does not provide Lovable's asset-serving endpoint. Retain legacy CDN pointers for earlier deployments.
-- Scope commercial font and tonal overrides to the /sites wrapper and load its display font in the leaf head; this preserves institutional and privacy styling.
+- Scope commercial font and tonal overrides to the /sites wrapper; import static Latin Fontsource weight CSS in the global stylesheet before all other rules so SSR and browser share same-origin font assets without changing family tokens.
 - Render all commercial logos through CommercialLogo with a square ring container and scoped artwork normalization; source transparency must not offset the ring or affect institutional logos.

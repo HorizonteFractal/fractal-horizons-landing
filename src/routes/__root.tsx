@@ -92,12 +92,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/98e4b932-b5d5-4bd2-93ae-66e6c575e7a8/favicon.png" },
       { rel: "apple-touch-icon", href: "/__l5e/assets-v1/98e4b932-b5d5-4bd2-93ae-66e6c575e7a8/favicon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,
