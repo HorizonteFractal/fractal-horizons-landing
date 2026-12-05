@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,8 @@ export function CommercialQuoteForm({ model, onModelChange }: {
 }) {
   const register = useServerFn(registerQuoteRequest);
   const inFlight = useRef(false);
+  const startedAt = useRef(0);
+  useEffect(() => { startedAt.current = Date.now(); }, []);
   const [pending, setPending] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<"name" | "office" | "model" | "contact", string[]>>>({});
   const [failed, setFailed] = useState(false);
@@ -29,7 +31,9 @@ export function CommercialQuoteForm({ model, onModelChange }: {
     event.preventDefault();
     if (inFlight.current || savedUrl) return;
     const form = event.currentTarget;
-    const parsed = quoteSchema.safeParse(Object.fromEntries(new FormData(form)));
+    const parsed = quoteSchema.safeParse({
+      ...Object.fromEntries(new FormData(form)), startedAt: startedAt.current,
+    });
     setFailed(false);
     if (!parsed.success) {
       setErrors(parsed.error.flatten().fieldErrors);
@@ -98,7 +102,7 @@ export function CommercialQuoteForm({ model, onModelChange }: {
           </select>
           {errors.model?.[0] && <p id="quote-model-error" role="alert" className="mt-1 text-sm text-destructive">{errors.model[0]}</p>}
         </div>
-        <div hidden><label htmlFor="quote-website">Site</label><input id="quote-website" name="website" tabIndex={-1} autoComplete="off" /></div>
+        <div className="hidden" aria-hidden="true"><input id="quote-website" name="website" tabIndex={-1} autoComplete="off" /></div>
       </fieldset>
       <p id="quote-purpose" className="mt-4 text-sm text-muted-foreground">A Horizonte Fractal usa esses dados para responder ao seu pedido de orçamento.</p>
       <p className="mt-2 text-sm text-muted-foreground"><Link to="/privacidade" className="underline underline-offset-4 hover:text-foreground">Política de Privacidade</Link></p>
