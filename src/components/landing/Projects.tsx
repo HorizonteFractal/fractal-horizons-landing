@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import landingImg from "@/assets/project-landing.jpg";
@@ -11,6 +12,60 @@ interface Project {
   desc: string;
   image: string;
   url?: string;
+}
+
+const PREVIEW_WIDTH = 1280;
+const PREVIEW_HEIGHT = 800;
+
+function LiveProjectPreview({ title, url, image }: { title: string; url: string; image: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.4);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const updateScale = () => setScale(container.clientWidth / PREVIEW_WIDTH);
+    updateScale();
+
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <img
+        src={image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={1024}
+        height={640}
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <iframe
+        src={url}
+        title={`Prévia de ${title}`}
+        width={PREVIEW_WIDTH}
+        height={PREVIEW_HEIGHT}
+        loading="lazy"
+        tabIndex={-1}
+        sandbox="allow-scripts allow-same-origin"
+        className="pointer-events-none absolute left-0 top-0 border-0"
+        style={{
+          width: PREVIEW_WIDTH,
+          height: PREVIEW_HEIGHT,
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+      />
+    </div>
+  );
 }
 
 const projects: Project[] = [
@@ -68,23 +123,16 @@ export function Projects() {
             >
               <div className="relative aspect-[16/10] overflow-hidden">
                 {p.url ? (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Ver demo ao vivo: ${p.title}`}
-                    className="block h-full"
-                  >
-                    <img
-                      src={p.image}
-                      alt={`Case ${p.title} — ${p.category}`}
-                      loading="lazy"
-                      decoding="async"
-                      width={1024}
-                      height={640}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  <>
+                    <LiveProjectPreview title={p.title} url={p.url} image={p.image} />
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver demo ao vivo: ${p.title}`}
+                      className="absolute inset-0 z-10"
                     />
-                  </a>
+                  </>
                 ) : (
                   <img
                     src={p.image}
@@ -96,8 +144,8 @@ export function Projects() {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
-                <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
+                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
+                <span className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
                   {p.category}
                 </span>
               </div>
