@@ -90,6 +90,7 @@ const projects: Project[] = [
   },
   {
     title: "Presença Corporativa Premium",
+    url: "https://profissional-advocacia-demo.netlify.app/",
     category: "Autoridade Digital",
     desc: "Um portal que fala com CEO. Autoridade no ar, oportunidades chegando sozinhas.",
     image: corporateImg,
