@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import landingImg from "@/assets/project-landing.jpg";
@@ -14,55 +14,20 @@ interface Project {
   url?: string;
 }
 
-const PREVIEW_WIDTH = 1280;
-const PREVIEW_HEIGHT = 800;
-
 function LiveProjectPreview({ title, url, image }: { title: string; url: string; image: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.4);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const updateScale = () => setScale(container.clientWidth / PREVIEW_WIDTH);
-    updateScale();
-
-    const observer = new ResizeObserver(updateScale);
-    observer.observe(container);
-    return () => observer.disconnect();
-  }, []);
+  const [failed, setFailed] = useState(false);
 
   return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <img
-        src={image}
-        alt=""
+        src={failed ? image : `https://image.thum.io/get/width/1280/crop/800/noanimate/${url}`}
+        alt={`Prévia de ${title}`}
         loading="lazy"
         decoding="async"
-        width={1024}
-        height={640}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      <iframe
-        src={url}
-        title={`Prévia de ${title}`}
-        width={PREVIEW_WIDTH}
-        height={PREVIEW_HEIGHT}
-        loading="lazy"
-        tabIndex={-1}
-        sandbox="allow-scripts allow-same-origin"
-        className="pointer-events-none absolute left-0 top-0 border-0"
-        style={{
-          width: PREVIEW_WIDTH,
-          height: PREVIEW_HEIGHT,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-        }}
+        width={1280}
+        height={800}
+        onError={() => setFailed(true)}
+        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
       />
     </div>
   );
