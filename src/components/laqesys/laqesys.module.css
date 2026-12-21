@@ -1,4 +1,4 @@
-.page{--ink:#24251f;--ink-soft:#34362f;--paper:#f3eee4;--paper-light:#fffdf7;--muted:#5d5d53;--line:#d5cbbd;--rust:#a9472d;--rust-dark:#84351f;--olive:#596344;--olive-dark:#3d4931;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow:hidden}
+.page{--ink:#24251f;--ink-soft:#34362f;--paper:#e5ddce;--paper-light:#f0e9dc;--muted:#625d50;--line:#c9bead;--rust:#a9472d;--rust-dark:#84351f;--olive:#596344;--olive-dark:#3d4931;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow:hidden}
 .page a{text-decoration:none;color:inherit}
 .header{height:88px;max-width:1240px;margin:auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
 .brand{display:flex;align-items:center;width:230px;height:58px;padding:5px 10px;background:#25271f;border-radius:3px}
@@ -22,7 +22,7 @@
 .primaryButton:hover{background:#652816;border-color:#652816}
 .primaryButton:disabled{opacity:.65;cursor:wait}
 .secondaryButton{border:1px solid #777064;color:var(--ink)}
-.secondaryButton:hover{background:#e8dfd1;border-color:var(--ink)}
+.secondaryButton:hover{background:#d8cebd;border-color:var(--ink)}
 .heroNote{display:flex;align-items:center;gap:9px;color:#4d5044;font-size:12px;margin-top:28px}
 .heroNote svg{color:var(--olive-dark)}
 .heroVisual{display:flex;align-items:center;justify-content:center;min-height:430px;position:relative;padding:0 0 56px 22px}
@@ -37,7 +37,7 @@
 .workflowRow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;font-size:12px;color:#44463e}
 .workflowRow strong{font-weight:700;text-align:right;color:var(--olive-dark)}
 .priorityLabel{font-size:9px;letter-spacing:.13em;color:var(--muted);font-weight:700}
-.priorityResult{margin-top:10px;padding:13px;background:#ecefe6;border-left:3px solid var(--olive-dark)}
+.priorityResult{margin-top:10px;padding:13px;background:#e2e5d9;border-left:3px solid var(--olive-dark)}
 .priorityResult strong,.priorityResult span{display:block}
 .priorityResult strong{font-size:14px;font-weight:700;color:var(--olive-dark)}
 .priorityResult span{font-size:11px;margin-top:5px;line-height:1.5;color:#45493d}
@@ -51,7 +51,7 @@
 .iconBox{width:44px;height:44px;display:grid;place-items:center;color:white;background:var(--olive-dark);border-radius:2px}
 .benefit h3,.marketGrid h3,.step h3{font-family:"Cal Sans",sans-serif;font-size:19px;font-weight:400;margin:20px 0 9px;color:var(--ink)}
 .benefit p,.marketGrid p,.step p{color:#55564d;font-size:13px;line-height:1.8}
-.processSection{max-width:none;background:#e5dfd2;padding-left:max(28px,calc((100% - 1184px)/2));padding-right:max(28px,calc((100% - 1184px)/2));border-top:1px solid #d4cabb;border-bottom:1px solid #d4cabb}
+.processSection{max-width:none;background:#dcd3c4;padding-left:max(28px,calc((100% - 1184px)/2));padding-right:max(28px,calc((100% - 1184px)/2));border-top:1px solid #c9bead;border-bottom:1px solid #c9bead}
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 42px;margin-top:48px}
 .step{display:grid;grid-template-columns:52px 1fr;gap:16px;border-top:1px solid #bdb4a5;padding-top:17px}
 .step>span{font-family:"Cal Sans",sans-serif;font-size:27px;color:var(--rust-dark)}
@@ -70,10 +70,10 @@
 .contactSection{max-width:1184px;margin:auto;padding:96px 28px;display:grid;grid-template-columns:.85fr 1.15fr;gap:65px}
 .contactTrust{display:flex;align-items:center;gap:10px;margin-top:28px;color:#4d5044;font-size:12px}
 .contactTrust svg{color:var(--olive-dark);flex:none}
-.form{padding:28px;background:#e5dfd2;border:1px solid #c8beae;border-radius:3px}
+.form{padding:28px;background:#e5dfd2;border:1px solid #bfb4a2;border-radius:3px}
 .formGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .form label{display:flex;flex-direction:column;gap:8px;color:#303129;font-size:12px;font-weight:700}
-.form input,.form select,.form textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid #aaa18f;border-radius:2px;background:#fffdf7;color:#25261f;font:400 13px "DM Sans",sans-serif;outline:none}
+.form input,.form select,.form textarea{width:100%;min-width:0;padding:13px 14px;border:1px solid #aaa18f;border-radius:2px;background:#f0e9dc;color:#25261f;font:400 13px "DM Sans",sans-serif;outline:none}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--rust-dark);box-shadow:0 0 0 2px #a9472d25}
 .form input::placeholder,.form textarea::placeholder{color:#777367}
 .form select{color-scheme:light}
