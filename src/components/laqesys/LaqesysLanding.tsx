@@ -79,7 +79,7 @@ export function LaqesysLanding() {
           <div className={styles.heroNote}><ShieldCheck size={16}/> Tecnologia de apoio à decisão. A condução comercial permanece humana.</div>
         </div>
         <div className={styles.heroVisual}>
-          <img className={styles.heroPhoto} src="/images/laqesys-solar.webp" alt="Gestor de uma empresa de energia solar em uma instalação fotovoltaica, segurando um tablet com indicadores comerciais" />
+          <img className={styles.heroPhoto} src="/images/laqesys-solar-final.webp" alt="Gestor de uma empresa de energia solar em uma instalação fotovoltaica, segurando um tablet com indicadores comerciais" />
           <div className={styles.workflowCard}>
             <div className={styles.workflowTop}><span>EXEMPLO DE FLUXO</span><span>ENERGIA SOLAR</span></div>
             <div className={styles.workflowCompany}><div className={styles.companyMark}>A</div><div><strong>Integradora Aurora</strong><small>Empresa fictícia · exemplo ilustrativo</small></div></div>
