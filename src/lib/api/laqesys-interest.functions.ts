@@ -9,6 +9,7 @@ const interestSchema = z.object({
   contact: clean(254).pipe(z.string().min(5)),
   segment: z.enum(["Energia solar", "Climatização comercial/industrial", "Distribuição e fornecedores", "Outro mercado B2B"]),
   challenge: z.enum(["Organizar informações comerciais", "Identificar oportunidades", "Qualificar empresas e contatos", "Priorizar oportunidades", "Outro"]),
+  details: clean(1000).default(""),
   website: z.string().max(2048).default(""),
   startedAt: z.number().int().positive(),
 });
@@ -28,7 +29,7 @@ export const registerLaqesysInterest = createServerFn({ method: "POST" })
       const { error } = await supabaseAdmin.from("quote_requests").insert({
         name: data.name,
         office: data.office,
-        model: `LAQESYS | ${data.segment} | ${data.challenge}`,
+        model: [`LAQESYS | ${data.segment} | ${data.challenge}`, data.details].filter(Boolean).join(" | "),
         contact: data.contact,
       });
       return { ok: !error };
