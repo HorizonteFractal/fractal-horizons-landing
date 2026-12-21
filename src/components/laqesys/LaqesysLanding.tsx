@@ -1,0 +1,130 @@
+import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, BrainCircuit, ChartNoAxesCombined, Crosshair, Database, Menu, Network, ShieldCheck, Workflow } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { registerLaqesysInterest } from "@/lib/api/laqesys-interest.functions";
+import styles from "./laqesys.module.css";
+
+const benefits = [
+  { icon: Crosshair, title: "Foco nas oportunidades", text: "Organize informações comerciais para reconhecer quais oportunidades merecem atenção." },
+  { icon: BrainCircuit, title: "Qualificação com contexto", text: "Analise sinais e critérios relevantes para apoiar uma avaliação comercial mais consistente." },
+  { icon: Network, title: "Configuração por segmento", text: "Adapte critérios e fluxos à realidade de diferentes mercados e operações." },
+];
+
+const steps = [
+  { n: "01", title: "Identificar", text: "Reunir informações relevantes sobre empresas e oportunidades dentro de um escopo definido." },
+  { n: "02", title: "Organizar", text: "Estruturar os dados para facilitar leitura, comparação e priorização." },
+  { n: "03", title: "Qualificar", text: "Aplicar critérios configurados para apoiar a análise comercial." },
+  { n: "04", title: "Decidir", text: "Entregar contexto organizado para que pessoas tomem decisões e conduzam os próximos passos." },
+];
+
+export function LaqesysLanding() {
+  const register = useServerFn(registerLaqesysInterest);
+  const [pending, setPending] = useState(false);
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending || status === "success") return;
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setPending(true);
+    setStatus("idle");
+    try {
+      const result = await register({ data: {
+        name: String(data.name ?? ""),
+        office: String(data.company ?? ""),
+        contact: String(data.contact ?? ""),
+        segment: String(data.segment ?? ""),
+        challenge: String(data.challenge ?? ""),
+        website: String(data.website ?? ""),
+        startedAt: Number(data.startedAt),
+      } });
+      if (!result.ok) throw new Error("Não foi possível registrar.");
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("error");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <a href="#top" className={styles.brand} aria-label="LAQESYS — início">
+          <img src="/images/laqesys-logo.webp" alt="LAQESYS — Turn Data Into Decisions" />
+        </a>
+        <nav className={styles.nav} aria-label="Navegação LAQESYS">
+          <a href="#solucao">A solução</a><a href="#funcionamento">Funcionamento</a><a href="#aplicacoes">Aplicações</a><a href="#contato" className={styles.navCta}>Solicitar apresentação <ArrowRight size={15}/></a>
+        </nav>
+        <a className={styles.mobileCta} href="#contato"><Menu size={19}/><span className="sr-only">Ir para contato</span></a>
+      </header>
+
+      <section id="top" className={styles.hero}>
+        <div className={styles.heroGlow} />
+        <div className={styles.heroContent}>
+          <span className={styles.eyebrow}><span /> COMMERCIAL INTELLIGENCE PLATFORM</span>
+          <h1>Transforme dados em <em>decisões comerciais.</em></h1>
+          <p className={styles.lead}>Inteligência e qualificação comercial para organizar informações, revelar contexto e apoiar decisões melhores.</p>
+          <div className={styles.heroActions}>
+            <a href="#contato" className={styles.primaryButton}>Conheça o LAQESYS <ArrowRight size={18}/></a>
+            <a href="#funcionamento" className={styles.secondaryButton}>Entenda como funciona</a>
+          </div>
+          <div className={styles.heroNote}><ShieldCheck size={16}/> Tecnologia de apoio à decisão. A condução comercial permanece humana.</div>
+        </div>
+        <div className={styles.heroVisual} aria-hidden="true">
+          <div className={styles.orbit orbitOne}/><div className={styles.orbit orbitTwo}/>
+          <div className={styles.core}><Network size={54}/><span>LAQESYS</span><small>INTELLIGENCE</small></div>
+          <div className={styles.node nodeA}><Database size={18}/><span>DATA</span></div>
+          <div className={styles.node nodeB}><BrainCircuit size={18}/><span>INSIGHT</span></div>
+          <div className={styles.node nodeC}><ChartNoAxesCombined size={18}/><span>DECISION</span></div>
+        </div>
+      </section>
+
+      <section id="solucao" className={styles.section}>
+        <div className={styles.sectionIntro}><span className={styles.kicker}>A PLATAFORMA</span><h2>Informação organizada.<br/><em>Decisão com contexto.</em></h2><p>O LAQESYS é uma plataforma de inteligência e qualificação comercial, concebida para apoiar equipes na análise de oportunidades e na organização do processo de decisão.</p></div>
+        <div className={styles.benefitGrid}>{benefits.map(({icon:Icon,title,text})=><article className={styles.benefit} key={title}><div className={styles.iconBox}><Icon size={23}/></div><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </section>
+
+      <section id="funcionamento" className={styles.processSection}>
+        <div className={styles.sectionIntro}><span className={styles.kicker}>DO DADO À DECISÃO</span><h2>Um processo claro.<br/><em>Critérios configuráveis.</em></h2><p>Uma estrutura de trabalho que pode ser ajustada ao contexto, aos critérios e às prioridades de cada operação.</p></div>
+        <div className={styles.steps}>{steps.map(s=><article className={styles.step} key={s.n}><span>{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></article>)}</div>
+      </section>
+
+      <section id="aplicacoes" className={styles.section}>
+        <div className={styles.sectionIntro}><span className={styles.kicker}>INTELIGÊNCIA ADAPTÁVEL</span><h2>Uma base. <em>Diferentes mercados.</em></h2><p>A arquitetura de qualificação é pensada para receber configurações específicas por segmento, sem limitar a plataforma a uma única indústria.</p></div>
+        <div className={styles.marketGrid}>
+          <article><Workflow size={25}/><h3>Energia solar</h3><p>Contexto comercial para integradoras estruturadas e operações de venda consultiva.</p><span>SEGMENTO EM VALIDAÇÃO</span></article>
+          <article><ChartNoAxesCombined size={25}/><h3>Climatização comercial e industrial</h3><p>Possibilidades de configuração para fornecedores e operações B2B especializadas.</p><span>SEGMENTO EM EXPLORAÇÃO</span></article>
+          <article><Network size={25}/><h3>Outros mercados B2B</h3><p>Uma plataforma independente, com critérios ajustáveis às particularidades de cada mercado.</p><span>CONFIGURAÇÃO POR CONTEXTO</span></article>
+        </div>
+      </section>
+
+      <section className={styles.ctaBand}><div><span className={styles.kicker}>LAQESYS</span><h2>Decisões melhores começam com <em>informação relevante.</em></h2><p>Converse com a Horizonte Fractal sobre o contexto da sua operação.</p></div><a href="#contato" className={styles.primaryButton}>Solicitar apresentação <ArrowRight size={18}/></a></section>
+
+      <section id="contato" className={styles.contactSection}>
+        <div className={styles.contactCopy}><span className={styles.kicker}>FALE COM NOSSA EQUIPE</span><h2>Vamos entender o seu <em>desafio comercial.</em></h2><p>Conte um pouco sobre sua empresa e o que gostaria de melhorar. Nossa equipe avaliará o contexto e entrará em contato.</p><div className={styles.contactTrust}><ShieldCheck size={19}/> Seus dados serão utilizados para responder à sua solicitação.</div></div>
+        <form className={styles.form} onSubmit={submit}>
+          <div className={styles.formGrid}>
+            <label>Seu nome<input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Nome e sobrenome"/></label>
+            <label>Empresa<input name="company" required minLength={2} maxLength={120} autoComplete="organization" placeholder="Nome da empresa"/></label>
+            <label className={styles.full}>E-mail ou WhatsApp<input name="contact" required maxLength={254} placeholder="Como podemos falar com você?"/></label>
+            <label>Segmento<select name="segment" required defaultValue=""><option value="" disabled>Selecione</option><option>Energia solar</option><option>Climatização comercial/industrial</option><option>Distribuição e fornecedores</option><option>Outro mercado B2B</option></select></label>
+            <label>Principal desafio<select name="challenge" required defaultValue=""><option value="" disabled>Selecione</option><option>Organizar informações comerciais</option><option>Identificar oportunidades</option><option>Qualificar empresas e contatos</option><option>Priorizar oportunidades</option><option>Outro</option></select></label>
+            <label className={styles.full}>Informações adicionais<textarea name="details" rows={3} maxLength={1000} placeholder="Se quiser, descreva brevemente seu cenário."/></label>
+            <div className={styles.honeypot} aria-hidden="true"><label>Não preencher<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
+            <input type="hidden" name="startedAt" value={Date.now()}/>
+          </div>
+          <p className={styles.formPrivacy}>Ao enviar, você autoriza o contato da Horizonte Fractal sobre esta solicitação. Consulte a <Link to="/privacidade">Política de Privacidade</Link>.</p>
+          <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? "Enviando..." : "Enviar solicitação"} <ArrowRight size={18}/></button>
+          {status === "success" && <p className={styles.success} role="status">Solicitação registrada. Nossa equipe entrará em contato.</p>}
+          {status === "error" && <p className={styles.error} role="alert">Não foi possível registrar agora. Tente novamente.</p>}
+        </form>
+      </section>
+
+      <footer className={styles.footer}><a href="#top" className={styles.footerBrand}>LAQESYS</a><span>TURN DATA INTO DECISIONS</span><p>Um produto da <Link to="/">Horizonte Fractal</Link>.</p><small>© {new Date().getFullYear()} Horizonte Fractal. Todos os direitos reservados.</small></footer>
+    </main>
+  );
+}
