@@ -1,17 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    {
-      "source": "/sites",
-      "destination": "/"
-    },
-    {
-      "source": "/sites/(.*)",
-      "destination": "/"
-    },
-    {
-      "source": "/privacidade",
-      "destination": "/"
-    }
+    { "source": "/sites", "destination": "/" },
+    { "source": "/sites/(.*)", "destination": "/" },
+    { "source": "/privacidade", "destination": "/" },
+    { "source": "/laqesys", "destination": "/" }
   ]
 }
