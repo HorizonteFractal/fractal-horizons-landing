@@ -12,10 +12,11 @@ const benefits = [
 ];
 
 const steps = [
-  { n: "01", title: "Identificar", text: "Reunir informações relevantes sobre empresas e oportunidades dentro de um escopo definido." },
-  { n: "02", title: "Organizar", text: "Estruturar os dados para facilitar leitura, comparação e priorização." },
-  { n: "03", title: "Qualificar", text: "Aplicar critérios configurados para apoiar a análise comercial." },
-  { n: "04", title: "Decidir", text: "Entregar contexto organizado para que pessoas tomem decisões e conduzam os próximos passos." },
+  { n: "01", title: "Definimos o mercado e o perfil", text: "A operação começa com um recorte: por exemplo, integradoras de energia solar de determinado porte, região ou especialidade. Os critérios são definidos com a equipe comercial." },
+  { n: "02", title: "Reunimos informações das empresas", text: "As informações disponíveis sobre cada empresa e seus canais profissionais são reunidas em uma ficha única, reduzindo a dispersão entre fontes." },
+  { n: "03", title: "Analisamos sinais e lacunas", text: "A ficha é confrontada com os critérios configurados: aderência ao perfil, atividade, estrutura, clareza das informações e dados que ainda precisam ser confirmados." },
+  { n: "04", title: "Organizamos uma fila de prioridade", text: "Cada oportunidade recebe uma classificação acompanhada dos motivos e das evidências disponíveis. O resultado ajuda a comparar empresas e decidir onde investigar primeiro." },
+  { n: "05", title: "A equipe decide o próximo passo", text: "A pessoa responsável revisa o contexto, confirma o que for necessário e escolhe se vale aprofundar, acompanhar ou deixar a oportunidade de lado." },
 ];
 
 export function LaqesysLanding() {
@@ -68,21 +69,28 @@ export function LaqesysLanding() {
       <section id="top" className={styles.hero}>
         <div className={styles.heroGlow} />
         <div className={styles.heroContent}>
-          <span className={styles.eyebrow}><span /> COMMERCIAL INTELLIGENCE PLATFORM</span>
+          <span className={styles.eyebrow}><span /> PLATAFORMA DE INTELIGÊNCIA COMERCIAL</span>
           <h1>Transforme dados em <em>decisões comerciais.</em></h1>
-          <p className={styles.lead}>Inteligência e qualificação comercial para organizar informações, revelar contexto e apoiar decisões melhores.</p>
+          <p className={styles.lead}>Uma plataforma para reunir informações de empresas, aplicar critérios de qualificação configuráveis e organizar oportunidades por prioridade — com contexto para a equipe decidir o próximo passo.</p>
           <div className={styles.heroActions}>
             <a href="#contato" className={styles.primaryButton}>Conheça o LAQESYS <ArrowRight size={18}/></a>
             <a href="#funcionamento" className={styles.secondaryButton}>Entenda como funciona</a>
           </div>
           <div className={styles.heroNote}><ShieldCheck size={16}/> Tecnologia de apoio à decisão. A condução comercial permanece humana.</div>
         </div>
-        <div className={styles.heroVisual} aria-hidden="true">
-          <div className={`${styles.orbit} ${styles.orbitOne}`}/><div className={`${styles.orbit} ${styles.orbitTwo}`}/>
-          <div className={styles.core}><Network size={54}/><span>LAQESYS</span><small>INTELLIGENCE</small></div>
-          <div className={`${styles.node} ${styles.nodeA}`}><Database size={18}/><span>DATA</span></div>
-          <div className={`${styles.node} ${styles.nodeB}`}><BrainCircuit size={18}/><span>INSIGHT</span></div>
-          <div className={`${styles.node} ${styles.nodeC}`}><ChartNoAxesCombined size={18}/><span>DECISION</span></div>
+        <div className={styles.heroVisual}>
+          <div className={styles.workflowCard}>
+            <div className={styles.workflowTop}><span>EXEMPLO DE FLUXO</span><span>ENERGIA SOLAR</span></div>
+            <div className={styles.workflowCompany}><div className={styles.companyMark}>A</div><div><strong>Integradora Aurora</strong><small>Empresa fictícia · exemplo ilustrativo</small></div></div>
+            <div className={styles.workflowDivider}/>
+            <div className={styles.workflowRow}><span>Perfil da empresa</span><strong>Compatível</strong></div>
+            <div className={styles.workflowRow}><span>Presença e atividade</span><strong>Identificadas</strong></div>
+            <div className={styles.workflowRow}><span>Informações de contato</span><strong>Revisar</strong></div>
+            <div className={styles.workflowDivider}/>
+            <div className={styles.priorityLabel}>RESULTADO DA ANÁLISE</div>
+            <div className={styles.priorityResult}><strong>Prioridade para revisão</strong><span>Há aderência ao perfil, com pontos a confirmar.</span></div>
+            <p className={styles.workflowFootnote}>A classificação apoia a análise. A decisão final é da equipe.</p>
+          </div>
         </div>
       </section>
 
@@ -92,8 +100,9 @@ export function LaqesysLanding() {
       </section>
 
       <section id="funcionamento" className={styles.processSection}>
-        <div className={styles.sectionIntro}><span className={styles.kicker}>DO DADO À DECISÃO</span><h2>Um processo claro.<br/><em>Critérios configuráveis.</em></h2><p>Uma estrutura de trabalho que pode ser ajustada ao contexto, aos critérios e às prioridades de cada operação.</p></div>
+        <div className={styles.sectionIntro}><span className={styles.kicker}>COMO FUNCIONA NA PRÁTICA</span><h2>Da definição do perfil<br/><em>à prioridade comercial.</em></h2><p>O LAQESYS transforma um universo amplo de empresas em informações comparáveis. Veja como seria o fluxo de trabalho em uma integradora de energia solar — um exemplo ilustrativo, usado para explicar o método.</p></div>
         <div className={styles.steps}>{steps.map(s=><article className={styles.step} key={s.n}><span>{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></article>)}</div>
+        <p className={styles.processNote}>O escopo, as fontes de informação e os critérios são definidos conforme cada projeto. O LAQESYS apoia a organização e a qualificação; não substitui a validação humana nem realiza abordagem comercial autônoma.</p>
       </section>
 
       <section id="aplicacoes" className={styles.section}>
