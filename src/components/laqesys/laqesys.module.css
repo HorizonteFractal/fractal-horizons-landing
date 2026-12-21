@@ -1,5 +1,3 @@
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/cal-sans@5.3.0/400.css");
-
 .page{--coral:#e2664c;--coral-deep:#c9543d;--coral-dark:#a94332;--cream:#fefcfe;--cream-muted:#f7e8e3;background:var(--coral);color:var(--cream);font-family:"Cal Sans","DM Sans",sans-serif;overflow:hidden}
 .page a{text-decoration:none;color:inherit}
 .header{height:88px;max-width:1240px;margin:auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
