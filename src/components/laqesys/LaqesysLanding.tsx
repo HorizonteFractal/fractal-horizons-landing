@@ -79,6 +79,7 @@ export function LaqesysLanding() {
           <div className={styles.heroNote}><ShieldCheck size={16}/> Tecnologia de apoio à decisão. A condução comercial permanece humana.</div>
         </div>
         <div className={styles.heroVisual}>
+          <img className={styles.heroPhoto} src="/images/laqesys-solar.webp" alt="Gestor de uma empresa de energia solar em uma instalação fotovoltaica, segurando um tablet com indicadores comerciais" />
           <div className={styles.workflowCard}>
             <div className={styles.workflowTop}><span>EXEMPLO DE FLUXO</span><span>ENERGIA SOLAR</span></div>
             <div className={styles.workflowCompany}><div className={styles.companyMark}>A</div><div><strong>Integradora Aurora</strong><small>Empresa fictícia · exemplo ilustrativo</small></div></div>
@@ -101,7 +102,7 @@ export function LaqesysLanding() {
 
       <section id="funcionamento" className={styles.processSection}>
         <div className={styles.sectionIntro}><span className={styles.kicker}>COMO FUNCIONA NA PRÁTICA</span><h2>Da busca por empresas<br/><em>à próxima boa visita.</em></h2><p>Imagine que você administra uma integradora de energia solar. Sua equipe pesquisa empresas no Google e no Maps, recebe nomes por indicação e conhece potenciais clientes durante visitas. O desafio não é apenas encontrar nomes: é entender quais empresas têm mais aderência ao que você vende e onde vale concentrar o esforço comercial.</p></div>
-        <figure className={styles.solarFigure}><img src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1800" alt="Profissional instalando painéis solares em um telhado" loading="lazy"/><figcaption>O trabalho de campo continua sendo essencial. O LAQESYS ajuda a decidir onde concentrar a próxima pesquisa, conversa ou visita. Foto: <a href="https://unsplash.com/photos/person-installing-solar-panel-on-roof-wmaP3Tl80ww" target="_blank" rel="noreferrer">Bill Mead / Unsplash</a>.</figcaption></figure>
+        <p className={styles.photoCaption}>Energia solar, gestão comercial e informação para decisões mais bem direcionadas.</p>
         <div className={styles.steps}>{steps.map(s=><article className={styles.step} key={s.n}><span>{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></article>)}</div>
         <p className={styles.processNote}>Na prática, o Google, o Maps, as indicações, os contatos da sua carteira e as visitas continuam sendo fontes importantes. As informações precisam ser reunidas e preparadas para análise; a plataforma aplica os critérios configurados e organiza os resultados. O escopo, as fontes e os critérios são definidos conforme cada projeto. O LAQESYS não promete descobrir sozinho todos os potenciais clientes, não substitui a conferência dos dados e não realiza abordagem comercial autônoma.</p>
       </section>
