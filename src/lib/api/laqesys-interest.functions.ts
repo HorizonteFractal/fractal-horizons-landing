@@ -6,7 +6,7 @@ const clean = (max: number) => z.string().max(max).transform((v) => v.replace(/[
 const interestSchema = z.object({
   name: clean(100).pipe(z.string().min(2)),
   office: clean(120).pipe(z.string().min(2)),
-  contact: clean(254).pipe(z.string().min(5).refine((value) => { const digits = value.replace(/\\D/g, ""); const phone = /^\\+?[\\d(). -]+$/.test(value) && digits.length >= 10 && digits.length <= 15; return phone || z.string().email().safeParse(value).success; }, "Informe um telefone com DDD ou um e-mail válido.")),
+  contact: clean(254).pipe(z.string().min(5).refine((value) => { const digits = value.replace(/\D/g, ""); const phone = /^\+?[\d(). -]+$/.test(value) && digits.length >= 10 && digits.length <= 15; return phone || z.string().email().safeParse(value).success; }, "Informe um telefone com DDD ou um e-mail válido.")),
   segment: z.enum(["Energia solar", "Climatização comercial/industrial", "Distribuição e fornecedores", "Outro mercado B2B"]),
   challenge: z.enum(["Organizar informações comerciais", "Identificar oportunidades", "Qualificar empresas e contatos", "Priorizar oportunidades", "Outro"]),
   details: clean(1000).default(""),
