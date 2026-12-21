@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BrainCircuit, ChartNoAxesCombined, Crosshair, Database, Menu, Network, ShieldCheck, Workflow } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,9 +20,10 @@ const steps = [
 
 export function LaqesysLanding() {
   const register = useServerFn(registerLaqesysInterest);
-  const startedAt = useRef(Date.now());
+  const [startedAt, setStartedAt] = useState(0);
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  useEffect(() => setStartedAt(Date.now()), []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,7 +57,7 @@ export function LaqesysLanding() {
     <main className={styles.page}>
       <header className={styles.header}>
         <a href="#top" className={styles.brand} aria-label="LAQESYS — início">
-          <img src="/images/laqesys-logo.webp" alt="LAQESYS — Turn Data Into Decisions" />
+          <img src="/images/laqesys-logo.svg" alt="LAQESYS — Turn Data Into Decisions" />
         </a>
         <nav className={styles.nav} aria-label="Navegação LAQESYS">
           <a href="#solucao">A solução</a><a href="#funcionamento">Funcionamento</a><a href="#aplicacoes">Aplicações</a><a href="#contato" className={styles.navCta}>Solicitar apresentação <ArrowRight size={15}/></a>
@@ -77,11 +78,11 @@ export function LaqesysLanding() {
           <div className={styles.heroNote}><ShieldCheck size={16}/> Tecnologia de apoio à decisão. A condução comercial permanece humana.</div>
         </div>
         <div className={styles.heroVisual} aria-hidden="true">
-          <div className={styles.orbit orbitOne}/><div className={styles.orbit orbitTwo}/>
+          <div className={`${styles.orbit} ${styles.orbitOne}`}/><div className={`${styles.orbit} ${styles.orbitTwo}`}/>
           <div className={styles.core}><Network size={54}/><span>LAQESYS</span><small>INTELLIGENCE</small></div>
-          <div className={styles.node nodeA}><Database size={18}/><span>DATA</span></div>
-          <div className={styles.node nodeB}><BrainCircuit size={18}/><span>INSIGHT</span></div>
-          <div className={styles.node nodeC}><ChartNoAxesCombined size={18}/><span>DECISION</span></div>
+          <div className={`${styles.node} ${styles.nodeA}`}><Database size={18}/><span>DATA</span></div>
+          <div className={`${styles.node} ${styles.nodeB}`}><BrainCircuit size={18}/><span>INSIGHT</span></div>
+          <div className={`${styles.node} ${styles.nodeC}`}><ChartNoAxesCombined size={18}/><span>DECISION</span></div>
         </div>
       </section>
 
@@ -117,7 +118,7 @@ export function LaqesysLanding() {
             <label>Principal desafio<select name="challenge" required defaultValue=""><option value="" disabled>Selecione</option><option>Organizar informações comerciais</option><option>Identificar oportunidades</option><option>Qualificar empresas e contatos</option><option>Priorizar oportunidades</option><option>Outro</option></select></label>
             <label className={styles.full}>Informações adicionais<textarea name="details" rows={3} maxLength={1000} placeholder="Se quiser, descreva brevemente seu cenário."/></label>
             <div className={styles.honeypot} aria-hidden="true"><label>Não preencher<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-            <input type="hidden" name="startedAt" value={startedAt.current}/>
+            <input type="hidden" name="startedAt" value={startedAt}/>
           </div>
           <p className={styles.formPrivacy}>Ao enviar, você autoriza o contato da Horizonte Fractal sobre esta solicitação. Consulte a <Link to="/privacidade">Política de Privacidade</Link>.</p>
           <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? "Enviando..." : "Enviar solicitação"} <ArrowRight size={18}/></button>
