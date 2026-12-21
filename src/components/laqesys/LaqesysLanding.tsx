@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BrainCircuit, ChartNoAxesCombined, Crosshair, Database, Menu, Network, ShieldCheck, Workflow } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
@@ -20,6 +20,7 @@ const steps = [
 
 export function LaqesysLanding() {
   const register = useServerFn(registerLaqesysInterest);
+  const startedAt = useRef(Date.now());
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
 
@@ -37,6 +38,7 @@ export function LaqesysLanding() {
         contact: String(data.contact ?? ""),
         segment: String(data.segment ?? ""),
         challenge: String(data.challenge ?? ""),
+        details: String(data.details ?? ""),
         website: String(data.website ?? ""),
         startedAt: Number(data.startedAt),
       } });
@@ -115,7 +117,7 @@ export function LaqesysLanding() {
             <label>Principal desafio<select name="challenge" required defaultValue=""><option value="" disabled>Selecione</option><option>Organizar informações comerciais</option><option>Identificar oportunidades</option><option>Qualificar empresas e contatos</option><option>Priorizar oportunidades</option><option>Outro</option></select></label>
             <label className={styles.full}>Informações adicionais<textarea name="details" rows={3} maxLength={1000} placeholder="Se quiser, descreva brevemente seu cenário."/></label>
             <div className={styles.honeypot} aria-hidden="true"><label>Não preencher<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-            <input type="hidden" name="startedAt" value={Date.now()}/>
+            <input type="hidden" name="startedAt" value={startedAt.current}/>
           </div>
           <p className={styles.formPrivacy}>Ao enviar, você autoriza o contato da Horizonte Fractal sobre esta solicitação. Consulte a <Link to="/privacidade">Política de Privacidade</Link>.</p>
           <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? "Enviando..." : "Enviar solicitação"} <ArrowRight size={18}/></button>
