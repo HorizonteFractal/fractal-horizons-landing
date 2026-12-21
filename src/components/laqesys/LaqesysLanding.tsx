@@ -120,7 +120,7 @@ export function LaqesysLanding() {
             <div className={styles.honeypot} aria-hidden="true"><label>Não preencher<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
             <input type="hidden" name="startedAt" value={startedAt}/>
           </div>
-          <p className={styles.formPrivacy}>Ao enviar, você autoriza o contato da Horizonte Fractal sobre esta solicitação. Consulte a <Link to="/privacidade">Política de Privacidade</Link>.</p>
+          <p className={styles.formPrivacy}>Ao enviar, você solicita retorno da Horizonte Fractal sobre o contexto informado. Consulte a <Link to="/privacidade">Política de Privacidade</Link>.</p>
           <button className={styles.primaryButton} type="submit" disabled={pending}>{pending ? "Enviando..." : "Enviar solicitação"} <ArrowRight size={18}/></button>
           {status === "success" && <p className={styles.success} role="status">Solicitação registrada. Nossa equipe entrará em contato.</p>}
           {status === "error" && <p className={styles.error} role="alert">Não foi possível registrar agora. Tente novamente.</p>}
