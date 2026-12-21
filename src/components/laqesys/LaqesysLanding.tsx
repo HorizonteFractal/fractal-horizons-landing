@@ -6,17 +6,17 @@ import { registerLaqesysInterest } from "@/lib/api/laqesys-interest.functions";
 import styles from "./laqesys.module.css";
 
 const benefits = [
-  { icon: Crosshair, title: "Foco nas oportunidades", text: "Organize informações comerciais para reconhecer quais oportunidades merecem atenção." },
-  { icon: BrainCircuit, title: "Qualificação com contexto", text: "Analise sinais e critérios relevantes para apoiar uma avaliação comercial mais consistente." },
-  { icon: Network, title: "Configuração por segmento", text: "Adapte critérios e fluxos à realidade de diferentes mercados e operações." },
+  { icon: Crosshair, title: "Mais foco no tempo comercial", text: "Ajude a equipe a enxergar quais empresas combinam com o perfil de cliente que a operação procura — antes de investir tempo em cada contato ou visita." },
+  { icon: BrainCircuit, title: "Critérios além da impressão", text: "Compare informações, sinais de atividade, estrutura e lacunas com critérios definidos para o seu negócio. A análise mostra também o que ainda precisa ser confirmado." },
+  { icon: Network, title: "Sua operação, seus critérios", text: "Ajuste a qualificação ao segmento, à região, ao porte de empresa e à forma como sua equipe vende. A plataforma não impõe um roteiro comercial único." },
 ];
 
 const steps = [
   { n: "01", title: "Definimos o mercado e o perfil", text: "A operação começa com um recorte: por exemplo, integradoras de energia solar de determinado porte, região ou especialidade. Os critérios são definidos com a equipe comercial." },
-  { n: "02", title: "Reunimos informações das empresas", text: "As informações disponíveis sobre cada empresa e seus canais profissionais são reunidas em uma ficha única, reduzindo a dispersão entre fontes." },
-  { n: "03", title: "Analisamos sinais e lacunas", text: "A ficha é confrontada com os critérios configurados: aderência ao perfil, atividade, estrutura, clareza das informações e dados que ainda precisam ser confirmados." },
-  { n: "04", title: "Organizamos uma fila de prioridade", text: "Cada oportunidade recebe uma classificação acompanhada dos motivos e das evidências disponíveis. O resultado ajuda a comparar empresas e decidir onde investigar primeiro." },
-  { n: "05", title: "A equipe decide o próximo passo", text: "A pessoa responsável revisa o contexto, confirma o que for necessário e escolhe se vale aprofundar, acompanhar ou deixar a oportunidade de lado." },
+  { n: "02", title: "Organizamos o que você já encontra", text: "A equipe reúne informações obtidas no Google, no Google Maps, em indicações, na própria carteira de contatos e nos registros de visitas. Esses dados são organizados em uma ficha por empresa — sem depender de anotações espalhadas, abas abertas ou da memória de quem prospectou." },
+  { n: "03", title: "Avaliamos aderência e pontos a confirmar", text: "As informações reunidas são comparadas com os critérios configurados para sua operação: perfil da empresa, atividade, estrutura, presença comercial e dados de contato. O processo também destaca o que está incompleto ou precisa ser confirmado antes de avançar." },
+  { n: "04", title: "Você enxerga onde vale aprofundar", text: "As empresas ficam organizadas por prioridade, com os motivos da classificação e as informações que sustentam a análise. Em vez de tratar todos os nomes da lista da mesma maneira, sua equipe consegue decidir onde pesquisar melhor, ligar ou programar uma visita." },
+  { n: "05", title: "A decisão continua sendo sua", text: "Você ou sua equipe revisa o contexto, confirma os dados importantes e escolhe o próximo passo: fazer contato, pedir uma indicação, visitar a empresa, acompanhar mais adiante ou não priorizar aquela oportunidade. O LAQESYS organiza a análise; não aborda clientes por conta própria." },
 ];
 
 export function LaqesysLanding() {
@@ -71,7 +71,7 @@ export function LaqesysLanding() {
         <div className={styles.heroContent}>
           <span className={styles.eyebrow}><span /> PLATAFORMA DE INTELIGÊNCIA COMERCIAL</span>
           <h1>Transforme dados em <em>decisões comerciais.</em></h1>
-          <p className={styles.lead}>Uma plataforma para reunir informações de empresas, aplicar critérios de qualificação configuráveis e organizar oportunidades por prioridade — com contexto para a equipe decidir o próximo passo.</p>
+          <p className={styles.lead}>Você já prospecta pelo Google, recebe indicações, conversa com clientes e visita empresas. O LAQESYS ajuda a transformar essas informações em uma visão organizada: quais empresas combinam com o perfil que você procura, por que merecem atenção e o que ainda precisa ser confirmado antes de investir seu tempo.</p>
           <div className={styles.heroActions}>
             <a href="#contato" className={styles.primaryButton}>Conheça o LAQESYS <ArrowRight size={18}/></a>
             <a href="#funcionamento" className={styles.secondaryButton}>Entenda como funciona</a>
@@ -95,14 +95,15 @@ export function LaqesysLanding() {
       </section>
 
       <section id="solucao" className={styles.section}>
-        <div className={styles.sectionIntro}><span className={styles.kicker}>A PLATAFORMA</span><h2>Informação organizada.<br/><em>Decisão com contexto.</em></h2><p>O LAQESYS é uma plataforma de inteligência e qualificação comercial, concebida para apoiar equipes na análise de oportunidades e na organização do processo de decisão.</p></div>
+        <div className={styles.sectionIntro}><span className={styles.kicker}>A PLATAFORMA</span><h2>Você já prospecta.<br/><em>Agora, com mais contexto.</em></h2><p>Se hoje sua empresa usa Google, Google Maps, contatos de clientes e visitas porta a porta para encontrar novos negócios, não precisa abandonar esses caminhos. O LAQESYS entra como uma camada de organização e inteligência sobre o trabalho de prospecção: reúne o que foi levantado, aplica critérios claros e ajuda a comparar oportunidades.</p></div>
         <div className={styles.benefitGrid}>{benefits.map(({icon:Icon,title,text})=><article className={styles.benefit} key={title}><div className={styles.iconBox}><Icon size={23}/></div><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section id="funcionamento" className={styles.processSection}>
-        <div className={styles.sectionIntro}><span className={styles.kicker}>COMO FUNCIONA NA PRÁTICA</span><h2>Da definição do perfil<br/><em>à prioridade comercial.</em></h2><p>O LAQESYS transforma um universo amplo de empresas em informações comparáveis. Veja como seria o fluxo de trabalho em uma integradora de energia solar — um exemplo ilustrativo, usado para explicar o método.</p></div>
+        <div className={styles.sectionIntro}><span className={styles.kicker}>COMO FUNCIONA NA PRÁTICA</span><h2>Da busca por empresas<br/><em>à próxima boa visita.</em></h2><p>Imagine que você administra uma integradora de energia solar. Sua equipe pesquisa empresas no Google e no Maps, recebe nomes por indicação e conhece potenciais clientes durante visitas. O desafio não é apenas encontrar nomes: é entender quais empresas têm mais aderência ao que você vende e onde vale concentrar o esforço comercial.</p></div>
+        <figure className={styles.solarFigure}><img src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1800" alt="Profissional instalando painéis solares em um telhado" loading="lazy"/><figcaption>O trabalho de campo continua sendo essencial. O LAQESYS ajuda a decidir onde concentrar a próxima pesquisa, conversa ou visita. Foto: <a href="https://unsplash.com/photos/person-installing-solar-panel-on-roof-wmaP3Tl80ww" target="_blank" rel="noreferrer">Bill Mead / Unsplash</a>.</figcaption></figure>
         <div className={styles.steps}>{steps.map(s=><article className={styles.step} key={s.n}><span>{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></article>)}</div>
-        <p className={styles.processNote}>O escopo, as fontes de informação e os critérios são definidos conforme cada projeto. O LAQESYS apoia a organização e a qualificação; não substitui a validação humana nem realiza abordagem comercial autônoma.</p>
+        <p className={styles.processNote}>Na prática, o Google, o Maps, as indicações, os contatos da sua carteira e as visitas continuam sendo fontes importantes. As informações precisam ser reunidas e preparadas para análise; a plataforma aplica os critérios configurados e organiza os resultados. O escopo, as fontes e os critérios são definidos conforme cada projeto. O LAQESYS não promete descobrir sozinho todos os potenciais clientes, não substitui a conferência dos dados e não realiza abordagem comercial autônoma.</p>
       </section>
 
       <section id="aplicacoes" className={styles.section}>
