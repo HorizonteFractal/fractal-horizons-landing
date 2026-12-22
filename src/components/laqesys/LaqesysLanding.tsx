@@ -44,10 +44,19 @@ export function LaqesysLanding() {
         website: String(data.website ?? ""),
         startedAt: Number(data.startedAt),
       } });
-      if (!result.ok) throw new Error("Não foi possível registrar.");
+      if (!result.ok) {
+        console.error("[LAQESYS interest] Server returned ok=false");
+        throw new Error("Registration rejected by server");
+      }
       setStatus("success");
       form.reset();
-    } catch {
+    } catch (error) {
+      const details = error && typeof error === "object" ? error as { name?: unknown; code?: unknown; status?: unknown } : {};
+      console.error("[LAQESYS interest] Client submission failed", {
+        errorName: typeof details.name === "string" ? details.name : undefined,
+        code: typeof details.code === "string" ? details.code : undefined,
+        status: typeof details.status === "number" ? details.status : undefined,
+      });
       setStatus("error");
     } finally {
       setPending(false);
