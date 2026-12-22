@@ -80,7 +80,7 @@ export function LaqesysLanding() {
         <div className={styles.heroContent}>
           <span className={styles.eyebrow}><span /> PLATAFORMA DE INTELIGÊNCIA COMERCIAL</span>
           <h1>Transforme dados em <em>decisões comerciais.</em></h1>
-          <p className={styles.lead}>Você já prospecta pelo Google, recebe indicações, conversa com clientes e visita empresas. O LAQESYS ajuda a transformar essas informações em uma visão organizada: quais empresas combinam com o perfil que você procura, por que merecem atenção e o que ainda precisa ser confirmado antes de investir seu tempo.</p>
+          <p className={styles.lead}>Você já prospecta pelo Google, recebe indicações, conversa com clientes e visita empresas. O LAQESYS organiza essas informações e identifica quais oportunidades combinam com o perfil que você procura, quais merecem atenção e o que precisa ser confirmado antes de investir seu tempo.</p>
           <div className={styles.heroActions}>
             <a href="#contato" className={styles.primaryButton}>Conheça o LAQESYS <ArrowRight size={18}/></a>
             <a href="#funcionamento" className={styles.secondaryButton}>Entenda como funciona</a>
