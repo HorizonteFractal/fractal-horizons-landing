@@ -14,26 +14,55 @@ const interestSchema = z.object({
   startedAt: z.number().int().positive(),
 });
 
+function logRegistrationFailure(stage: string, error: unknown) {
+  const details = error && typeof error === "object" ? error as { code?: unknown; status?: unknown; name?: unknown } : {};
+  console.error("[LAQESYS interest] Registration failed", {
+    stage,
+    code: typeof details.code === "string" ? details.code : undefined,
+    status: typeof details.status === "number" ? details.status : undefined,
+    errorName: typeof details.name === "string" ? details.name : undefined,
+  });
+}
+
 export const registerLaqesysInterest = createServerFn({ method: "POST" })
   .inputValidator(interestSchema)
   .handler(async ({ data }) => {
     if (getRequestHeader("sec-fetch-site") === "cross-site") return { ok: false };
     const now = Date.now();
     if (data.website !== "" || data.startedAt > now || now - data.startedAt < 3000) return { ok: true };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    let stage = "supabase_client_initialization";
     try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const since = new Date(now - 60 * 60 * 1000).toISOString();
+
+      stage = "rate_limit_count";
       const { count, error: countError } = await supabaseAdmin.from("quote_requests")
         .select("id", { count: "exact", head: true }).gte("created_at", since);
-      if (countError || count === null || count >= 30) return { ok: false };
+      if (countError) {
+        logRegistrationFailure(stage, countError);
+        return { ok: false };
+      }
+      if (count === null) {
+        logRegistrationFailure(stage, { name: "MissingCountResult" });
+        return { ok: false };
+      }
+      if (count >= 30) return { ok: false };
+
+      stage = "insert_quote_request";
       const { error } = await supabaseAdmin.from("quote_requests").insert({
         name: data.name,
         office: data.office,
         model: [`LAQESYS | ${data.segment} | ${data.challenge}`, data.details].filter(Boolean).join(" | "),
         contact: data.contact,
       });
-      return { ok: !error };
-    } catch {
+      if (error) {
+        logRegistrationFailure(stage, error);
+        return { ok: false };
+      }
+      return { ok: true };
+    } catch (error) {
+      logRegistrationFailure(stage, error);
       return { ok: false };
     }
   });
