@@ -90,6 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/@fontsource/cal-sans@5.3.0/400.css" },
       { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/98e4b932-b5d5-4bd2-93ae-66e6c575e7a8/favicon.png" },
       { rel: "apple-touch-icon", href: "/__l5e/assets-v1/98e4b932-b5d5-4bd2-93ae-66e6c575e7a8/favicon.png" },
     ],

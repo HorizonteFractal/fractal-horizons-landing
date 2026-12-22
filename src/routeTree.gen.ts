@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SitesRouteImport } from './routes/sites'
+import { Route as LaqesysRouteImport } from './routes/laqesys'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const SitesRoute = SitesRouteImport.update({
   path: '/sites',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaqesysRoute = LaqesysRouteImport.update({
+  id: '/laqesys',
+  path: '/laqesys',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sites': typeof SitesRoute
+  '/laqesys': typeof LaqesysRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sites': typeof SitesRoute
+  '/laqesys': typeof LaqesysRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sites': typeof SitesRoute
+  '/laqesys': typeof LaqesysRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacidade' | '/sites'
+  fullPaths: '/' | '/privacidade' | '/sites' | '/laqesys'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacidade' | '/sites'
-  id: '__root__' | '/' | '/privacidade' | '/sites'
+  to: '/' | '/privacidade' | '/sites' | '/laqesys'
+  id: '__root__' | '/' | '/privacidade' | '/sites' | '/laqesys'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitesRoute: typeof SitesRoute
+  LaqesysRoute: typeof LaqesysRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/laqesys': {
+      id: '/laqesys'
+      path: '/laqesys'
+      fullPath: '/laqesys'
+      preLoaderRoute: typeof LaqesysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SitesRoute: SitesRoute,
+  LaqesysRoute: LaqesysRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
