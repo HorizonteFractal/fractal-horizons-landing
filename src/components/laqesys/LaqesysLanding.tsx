@@ -58,7 +58,7 @@ export function LaqesysLanding() {
     <main className={styles.page}>
       <header className={styles.header}>
         <a href="#top" className={styles.brand} aria-label="LAQESYS — início">
-          <img src="/images/laqesys-logo-novo.webp" alt="LAQESYS — Turn Data Into Decisions" />
+          <img src="/images/laqesys-logo-novo.png" alt="LAQESYS — Turn Data Into Decisions" />
         </a>
         <nav className={styles.nav} aria-label="Navegação LAQESYS">
           <a href="#solucao">A solução</a><a href="#funcionamento">Funcionamento</a><a href="#aplicacoes">Aplicações</a><a href="#contato" className={styles.navCta}>Solicitar apresentação <ArrowRight size={15}/></a>
