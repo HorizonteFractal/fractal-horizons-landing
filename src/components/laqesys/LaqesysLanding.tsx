@@ -147,7 +147,7 @@ export function LaqesysLanding() {
         </form>
       </section>
 
-      <footer className={styles.footer}><a href="#top" className={styles.footerBrand}>LAQESYS</a><span>TURN DATA INTO DECISIONS</span><p>Um produto da <Link to="/">Horizonte Fractal</Link>.</p><small>© {new Date().getFullYear()} Horizonte Fractal. Todos os direitos reservados.</small></footer>
+      <footer className={styles.footer}><a href="#top" className={styles.footerBrand}>LAQESYS</a><span>TURN DATA INTO DECISIONS</span><p>Um produto da <a href="https://horizontefractal.com.br" target="_blank" rel="noopener noreferrer">Horizonte Fractal</a>.</p><small>© {new Date().getFullYear()} Horizonte Fractal. Todos os direitos reservados.</small></footer>
     </main>
   );
 }
