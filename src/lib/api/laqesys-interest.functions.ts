@@ -69,6 +69,62 @@ export const registerLaqesysInterest = createServerFn({ method: "POST" })
         logRegistrationFailure(stage, error);
         return { ok: false };
       }
+
+      stage = "brevo_notification";
+      const brevoApiKey = process.env.BREVO_API_KEY;
+      if (!brevoApiKey) {
+        console.error("[LAQESYS interest] Notification not sent", { reason: "missing_brevo_api_key" });
+        return { ok: true };
+      }
+
+      const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[character] ?? character);
+      const notificationText = [
+        "Nova solicitação de interesse — LAQESYS",
+        "",
+        `Nome: ${data.name}`,
+        `Empresa: ${data.office}`,
+        `Contato: ${data.contact}`,
+        `Segmento: ${data.segment}`,
+        `Desafio: ${data.challenge}`,
+        `Detalhes: ${data.details || "Não informado"}`,
+      ].join("\\n");
+      const notificationHtml = [
+        "<h2>Nova solicitação de interesse — LAQESYS</h2>",
+        `<p><strong>Nome:</strong> ${escapeHtml(data.name)}</p>`,
+        `<p><strong>Empresa:</strong> ${escapeHtml(data.office)}</p>`,
+        `<p><strong>Contato:</strong> ${escapeHtml(data.contact)}</p>`,
+        `<p><strong>Segmento:</strong> ${escapeHtml(data.segment)}</p>`,
+        `<p><strong>Desafio:</strong> ${escapeHtml(data.challenge)}</p>`,
+        `<p><strong>Detalhes:</strong> ${escapeHtml(data.details || "Não informado")}</p>`,
+      ].join("");
+      try {
+        const emailResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: {
+            accept: "application/json",
+            "api-key": brevoApiKey,
+            "content-type": "application/json",
+          },
+          body: JSON.stringify({
+            sender: { name: "LAQESYS | Horizonte Fractal", email: "contato@horizontefractal.com.br" },
+            to: [{ email: "laqesys@horizontefractal.com.br" }],
+            replyTo: { email: "contato@horizontefractal.com.br", name: "Horizonte Fractal" },
+            subject: "Nova solicitação de interesse — LAQESYS",
+            textContent: notificationText,
+            htmlContent: notificationHtml,
+            tags: ["laqesys-interest"],
+          }),
+        });
+        if (!emailResponse.ok) {
+          console.error("[LAQESYS interest] Brevo notification failed", { status: emailResponse.status });
+        } else {
+          console.info("[LAQESYS interest] Brevo notification accepted");
+        }
+      } catch (emailError) {
+        logRegistrationFailure(stage, emailError);
+      }
       return { ok: true };
     } catch (error) {
       logRegistrationFailure(stage, error);
