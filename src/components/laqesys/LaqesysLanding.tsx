@@ -129,7 +129,7 @@ export function LaqesysLanding() {
 
       <section id="contato" className={styles.contactSection}>
         <div className={styles.contactCopy}><span className={styles.kicker}>FALE COM NOSSA EQUIPE</span><h2>Vamos entender o seu <em>desafio comercial.</em></h2><p>Conte um pouco sobre sua empresa e o que gostaria de melhorar. Nossa equipe avaliará o contexto e entrará em contato.</p><div className={styles.contactTrust}><ShieldCheck size={19}/> Seus dados serão utilizados para responder à sua solicitação.</div></div>
-        <form className={styles.form} onSubmit={submit}>
+        <form className={styles.form} onSubmit={submit} onChange={() => { if (status === "success") setStatus("idle"); }}>
           <div className={styles.formGrid}>
             <label>Seu nome<input name="name" required minLength={2} maxLength={100} autoComplete="name" placeholder="Nome e sobrenome"/></label>
             <label>Empresa<input name="company" required minLength={2} maxLength={120} autoComplete="organization" placeholder="Nome da empresa"/></label>
