@@ -27,9 +27,18 @@ function logRegistrationFailure(stage: string, error: unknown) {
 export const registerLaqesysInterest = createServerFn({ method: "POST" })
   .inputValidator(interestSchema)
   .handler(async ({ data }) => {
-    if (getRequestHeader("sec-fetch-site") === "cross-site") return { ok: false };
+    console.info("[LAQESYS interest] Handler entered");
+    if (getRequestHeader("sec-fetch-site") === "cross-site") {
+      console.warn("[LAQESYS interest] Request blocked", { stage: "cross_site_guard" });
+      return { ok: false };
+    }
     const now = Date.now();
-    if (data.website !== "" || data.startedAt > now || now - data.startedAt < 3000) return { ok: true };
+    if (data.website !== "" || data.startedAt > now || now - data.startedAt < 3000) {
+      console.info("[LAQESYS interest] Request filtered", {
+        reason: data.website !== "" ? "honeypot" : data.startedAt > now ? "future_timestamp" : "minimum_completion_time",
+      });
+      return { ok: true };
+    }
 
     let stage = "supabase_client_initialization";
     try {
