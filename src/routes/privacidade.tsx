@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -21,9 +21,23 @@ export const Route = createFileRoute("/privacidade")({
 });
 
 function PrivacyPage() {
+  const handleBack = () => {
+    const cameFromThisSite =
+      typeof document !== "undefined" &&
+      document.referrer !== "" &&
+      new URL(document.referrer).origin === window.location.origin;
+
+    if (cameFromThisSite && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+
+    window.location.assign("/");
+  };
+
   return (
     <main className="mx-auto min-h-dvh max-w-3xl px-6 py-16 text-foreground md:py-24">
-      <Button asChild variant="ghost" className="mb-8 px-0"><Link to="/sites"><ArrowLeft aria-hidden="true" />Voltar aos sites para advogados</Link></Button>
+      <Button type="button" onClick={handleBack} variant="ghost" className="mb-8 px-0"><ArrowLeft aria-hidden="true" />Voltar</Button>
       <h1 className="font-display text-4xl font-semibold md:text-5xl">Política de Privacidade</h1>
       <p className="mt-4 text-sm text-muted-foreground">Horizonte Fractal · Atualizada em 22 de dezembro de 2026</p>
       <div className="mt-10 space-y-8 text-base leading-relaxed text-muted-foreground [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_p+p]:mt-3">
