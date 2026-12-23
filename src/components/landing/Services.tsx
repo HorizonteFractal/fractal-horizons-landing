@@ -34,12 +34,15 @@ export function Services() {
               </div>
             </article>
           ))}
-          <article className="group relative overflow-hidden rounded-2xl border border-sky-400/30 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-6 text-white shadow-[0_18px_50px_-25px_rgba(0,145,255,.45)] animate-fade-up">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-400/10 text-cyan-300"><LineChart className="h-5 w-5"/></div>
-            <span className="mt-5 block text-[10px] font-bold tracking-[.22em] text-cyan-300">LAQESYS · PRODUTO DE INTELIGÊNCIA</span>
-            <h3 className="mt-2 font-display text-2xl font-semibold">Motor de Aquisição Digital</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.</p>
-            <a href="/laqesys" className="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/40 px-4 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-300/10">Conheça o LAQESYS <ArrowRight className="h-3.5 w-3.5"/></a>
+          <article className="group relative overflow-hidden rounded-2xl border border-[#c9bead] bg-gradient-to-br from-[#f0e9dc] via-[#eee5d7] to-[#e2dacb] p-6 text-[#24251f] shadow-[0_18px_50px_-25px_rgba(61,73,49,.24)] transition-all duration-300 hover:-translate-y-1 hover:border-[#a9472d]/50 animate-fade-up">
+            <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#a9472d]/10 blur-2xl transition-opacity duration-500 group-hover:bg-[#a9472d]/20" />
+            <div className="relative">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#596344]/20 bg-[#596344] text-[#f0e9dc] shadow-sm"><LineChart className="h-5 w-5"/></div>
+              <span className="mt-5 block text-[10px] font-bold tracking-[.22em] text-[#84351f]">LAQESYS · PRODUTO DE INTELIGÊNCIA</span>
+              <h3 className="mt-2 font-display text-2xl font-semibold text-[#24251f]">Motor de Aquisição Digital</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#625d50]">Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.</p>
+              <a href="/laqesys" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#84351f]/40 bg-[#84351f] px-4 py-2 text-xs font-semibold text-[#fffdf7] transition hover:border-[#652816] hover:bg-[#652816]">Conheça o LAQESYS <ArrowRight className="h-3.5 w-3.5"/></a>
+            </div>
           </article>
         </div>
         <SectionCta label="Quero acelerar meu negócio" hint="Não sabe por onde começar? A gente mostra o caminho." />
