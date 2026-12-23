@@ -36,7 +36,7 @@ function LiveProjectPreview({ title, url, image }: { title: string; url: string;
 
 const projects: Project[] = [
   {
-    title: "Motor de Aquisição Digital",
+    title: "Plataforma de Inteligência Comercial",
     category: "Growth & IA",
     desc: "Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.",
     image: landingImg,
