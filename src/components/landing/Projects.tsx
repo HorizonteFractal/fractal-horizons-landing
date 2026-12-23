@@ -12,6 +12,7 @@ interface Project {
   desc: string;
   image: string;
   url?: string;
+  link?: string;
 }
 
 function LiveProjectPreview({ title, url, image }: { title: string; url: string; image: string }) {
@@ -39,6 +40,7 @@ const projects: Project[] = [
     category: "Growth & IA",
     desc: "Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.",
     image: landingImg,
+    link: "/laqesys",
   },
   {
     title: "ImpactFlow",
@@ -100,15 +102,18 @@ export function Projects() {
                     />
                   </>
                 ) : (
-                  <img
-                    src={p.image}
-                    alt={`Case ${p.title} — ${p.category}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={1024}
-                    height={640}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  <>
+                    <img
+                      src={p.image}
+                      alt={`Case ${p.title} — ${p.category}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={1024}
+                      height={640}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    {p.link && <a href={p.link} aria-label={`Conheça o projeto ${p.title}`} className="absolute inset-0 z-10" />}
+                  </>
                 )}
                 <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
                 <span className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
@@ -123,6 +128,8 @@ export function Projects() {
                       <a href={p.url} target="_blank" rel="noopener noreferrer">
                         {p.title}
                       </a>
+                    ) : p.link ? (
+                      <a href={p.link}>{p.title}</a>
                     ) : (
                       p.title
                     )}
@@ -142,6 +149,15 @@ export function Projects() {
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
                       Ver demo ao vivo
+                    </a>
+                  )}
+                  {p.link && (
+                    <a
+                      href={p.link}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      Conhecer o LAQESYS
                     </a>
                   )}
                   <a
