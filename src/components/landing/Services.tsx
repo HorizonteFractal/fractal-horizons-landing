@@ -1,5 +1,5 @@
 import {
-  BrainCircuit, Workflow, Code2, Rocket, Palette, Camera, Headset, MessageCircle, ArrowRight,
+  BrainCircuit, Workflow, Code2, Palette, Camera, Headset, MessageCircle, ArrowRight,
 } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { SectionCta } from "./SectionCta";
