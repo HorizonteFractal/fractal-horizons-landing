@@ -53,45 +53,86 @@ export function Projects() {
           {projects.map((project, index) => {
             const destination = project.link ?? project.url;
             const internal = Boolean(destination?.startsWith("/"));
+
+            if (project.featured) {
+              return (
+                <article
+                  key={project.title}
+                  className="group relative overflow-hidden rounded-3xl border border-[#596344]/70 bg-[#24251f] text-[#f0e9dc] shadow-[0_24px_70px_-28px_rgba(89,100,68,.75)] animate-fade-up md:col-span-2 md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"
+                  style={{ animationDelay: `${0.1 * (index + 1)}s` }}
+                >
+                  <div className="relative min-h-[260px] overflow-hidden bg-[#eee8da] md:min-h-[440px]">
+                    {project.embed && project.link && (
+                      <>
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                          <iframe
+                            src={project.link}
+                            title={`Prévia da página ${project.title}`}
+                            loading="lazy"
+                            referrerPolicy="same-origin"
+                            className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0"
+                          />
+                        </div>
+                        <a
+                          href={project.link}
+                          aria-label={`Abrir página: ${project.title}`}
+                          className="absolute inset-0 z-10"
+                        />
+                      </>
+                    )}
+                    <span className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-[#f0e9dc]/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#84351f] shadow-sm">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c17a5e]">
+                      Produto em destaque
+                    </span>
+                    <h3 className="mt-3 font-display text-2xl font-semibold leading-tight md:text-3xl lg:text-4xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#f0e9dc]/80 md:text-base">
+                      {project.desc}
+                    </p>
+                    <div className="mt-7">
+                      {destination && (
+                        <a
+                          href={destination}
+                          target={internal ? undefined : "_blank"}
+                          rel={internal ? undefined : "noopener noreferrer"}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#84351f] px-5 py-3 text-sm font-semibold text-[#fff8ed] shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 hover:bg-[#9a452b]"
+                        >
+                          Conhecer o LAQESYS
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-6 text-xs text-[#f0e9dc]/55">
+                      Inteligência comercial para transformar informações em decisões.
+                    </p>
+                  </div>
+                </article>
+              );
+            }
+
             return (
               <article
                 key={project.title}
-                className={`group relative overflow-hidden rounded-2xl animate-fade-up ${project.featured ? "border border-[#596344]/70 bg-[#24251f] text-[#f0e9dc] shadow-[0_18px_50px_-25px_rgba(89,100,68,.65)]" : "glass"}`}
+                className="group relative overflow-hidden rounded-2xl glass animate-fade-up"
                 style={{ animationDelay: `${0.1 * (index + 1)}s` }}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  {project.embed && project.link ? (
-                    <>
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                        <iframe
-                          src={project.link}
-                          title={`Prévia da página ${project.title}`}
-                          loading="lazy"
-                          referrerPolicy="same-origin"
-                          className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0"
-                        />
-                      </div>
-                      <a
-                        href={project.link}
-                        aria-label={`Abrir página: ${project.title}`}
-                        className="absolute inset-0 z-10"
-                      />
-                    </>
-                  ) : (
-                    <>
-                      <img
-                        src={project.image}
-                        alt={`Demonstração: ${project.title}`}
-                        loading="lazy"
-                        decoding="async"
-                        width={1024}
-                        height={640}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </>
-                  )}
-                  <div className={`pointer-events-none absolute inset-0 z-20 bg-gradient-to-t ${project.featured ? "from-[#24251f] via-[#24251f]/35" : "from-background via-background/30"} to-transparent opacity-90`} />
-                  <span className={`pointer-events-none absolute left-4 top-4 z-20 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur ${project.featured ? "bg-[#f0e9dc]/95 text-[#84351f]" : "bg-background/70 text-brand-orange"}`}>
+                  <img
+                    src={project.image}
+                    alt={`Demonstração: ${project.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={1024}
+                    height={640}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
                     {project.category}
                   </span>
                 </div>
@@ -100,7 +141,7 @@ export function Projects() {
                   <h3 className="font-display text-xl font-semibold">
                     {project.title}
                   </h3>
-                  <p className={`mt-2 text-sm leading-relaxed ${project.featured ? "text-[#f0e9dc]/80" : "text-muted-foreground"}`}>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {project.desc}
                   </p>
                   <div className="mt-5">
@@ -109,10 +150,10 @@ export function Projects() {
                         href={destination}
                         target={internal ? undefined : "_blank"}
                         rel={internal ? undefined : "noopener noreferrer"}
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${project.featured ? "border-[#f0e9dc]/30 bg-[#f0e9dc]/10 text-[#f0e9dc] hover:bg-[#84351f]" : "border-border bg-background/40 hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"}`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
-                        {project.featured ? "Conhecer o LAQESYS" : "Ver demonstração"}
+                        Ver demonstração
                       </a>
                     )}
                   </div>
