@@ -5,7 +5,6 @@ const links = [
   { label: "LAQESYS", href: "/laqesys" },
   { label: "Como fazemos", href: "#processo" },
   { label: "Por que nós", href: "#diferenciais" },
-  { label: "Resultados", href: "#resultados" },
   { label: "Contato", href: "#contato" },
 ];
 
