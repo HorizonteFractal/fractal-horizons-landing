@@ -1,16 +1,16 @@
 import {
-  BrainCircuit, Workflow, Code2, Rocket, LineChart, Layers, MessageCircle, ArrowRight,
+  BrainCircuit, Workflow, Code2, Rocket, Palette, Camera, Headset, MessageCircle, ArrowRight,
 } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { SectionCta } from "./SectionCta";
 
 const services = [
-  { icon: BrainCircuit, title: "IA que trabalha por você", desc: "Agentes inteligentes atendem clientes, qualificam leads e tomam decisões. Sua equipe foca no que importa." },
-  { icon: Workflow, title: "Fim do trabalho manual", desc: "Processos que sugavam horas agora rodam sozinhos. Menos erro, menos custo, mais velocidade." },
-  { icon: Code2, title: "Software feito pra sua realidade", desc: "Nada de adaptar o negócio ao sistema. Criamos a ferramenta que sua operação sempre precisou." },
-  { icon: Layers, title: "Transformação digital de verdade", desc: "Um plano claro para modernizar sua empresa. Tecnologia com propósito, resultado no P&L." },
-  { icon: Rocket, title: "Presença que gera cliente", desc: "Sites e páginas que posicionam sua marca como referência e convertem visita em oportunidade real." },
-  { icon: LineChart, title: "Máquina de aquisição previsível", desc: "SEO, mídia paga e dados unidos. Todo mês, novos clientes chegando de forma consistente." },
+  { icon: Code2, title: "Desenvolvimento web e software", desc: "Sites institucionais, páginas comerciais e aplicações desenvolvidas conforme os objetivos do negócio." },
+  { icon: BrainCircuit, title: "Inteligência artificial aplicada", desc: "Soluções com IA para apoiar tarefas, organizar informações e ampliar a capacidade das equipes." },
+  { icon: Workflow, title: "Automação de processos", desc: "Integração de ferramentas e automatização de etapas operacionais conforme as necessidades da empresa." },
+  { icon: Palette, title: "Identidade visual", desc: "Criação e aprimoramento de elementos visuais para comunicar a marca com consistência." },
+  { icon: Camera, title: "Fotografia profissional com IA", desc: "Produção e tratamento de imagens profissionais para perfis, equipes e comunicação empresarial." },
+  { icon: Headset, title: "Suporte e soluções tecnológicas", desc: "Apoio na escolha, implementação e manutenção de recursos tecnológicos para o negócio." },
 ];
 
 export function Services() {
@@ -19,8 +19,8 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange">Nossas soluções</span>
-          <h2 className="mt-3 font-display text-4xl font-semibold md:text-5xl">Tudo que sua empresa precisa <span className="text-gradient">para crescer sem travar</span></h2>
-          <p className="mt-4 text-muted-foreground">Um único parceiro. Soluções integradas. Tecnologia com propósito para cada desafio do negócio.</p>
+          <h2 className="mt-3 font-display text-4xl font-semibold md:text-5xl">Soluções digitais para <span className="text-gradient">diferentes desafios do negócio</span></h2>
+          <p className="mt-4 text-muted-foreground">Desenvolvimento, criatividade e tecnologia aplicados às necessidades de cada empresa.</p>
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
