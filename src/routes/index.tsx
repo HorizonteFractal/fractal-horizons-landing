@@ -4,29 +4,23 @@ import { Hero } from "@/components/landing/Hero";
 import { ComoTrabalhamos } from "@/components/landing/ComoTrabalhamos";
 import { Services } from "@/components/landing/Services";
 import { Differentials } from "@/components/landing/Differentials";
-import { Process } from "@/components/landing/Process";
-import { Results } from "@/components/landing/Results";
-import { Tech } from "@/components/landing/Tech";
 import { Tecnologias } from "@/components/landing/Tecnologias";
-import { Testimonials } from "@/components/landing/Testimonials";
-import { ProvaSocial } from "@/components/landing/ProvaSocial";
 import { Projects } from "@/components/landing/Projects";
 import { PreCta } from "@/components/landing/PreCta";
-import { SupportPlans } from "@/components/landing/SupportPlans";
 import { CtaFinal } from "@/components/landing/CtaFinal";
 import { Footer } from "@/components/landing/Footer";
 import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
 
 export const Route = createFileRoute("/")({
   head: () => {
-    const title = "Horizonte Fractal | IA, Automação e Transformação Digital para Empresas";
+    const title = "Horizonte Fractal | Tecnologia e Soluções Digitais para Negócios";
     const description =
-      "Aceleramos o crescimento de empresas com Inteligência Artificial, automação de processos, desenvolvimento de software sob medida e transformação digital.";
+      "Desenvolvimento web e software, inteligência artificial, automação, identidade visual, fotografia profissional com IA e soluções tecnológicas para negócios.";
     const url = "https://horizontefractal.com.br/";
     const image =
       "https://storage.googleapis.com/gpt-engineer-file-uploads/Qj4rx55C9NWoCCD3FSO3wFi1Bpk2/social-images/social-1780591805005-Banner_LinkedIn_1200x630_com_gradiente.webp";
     const keywords =
-      "inteligência artificial, ia para empresas, automação de processos, desenvolvimento de software, transformação digital, agentes de ia, consultoria de tecnologia, crescimento empresarial, growth, campinas";
+      "Horizonte Fractal, soluções digitais, desenvolvimento web, desenvolvimento de software, inteligência artificial, automação, identidade visual, fotografia profissional com IA, suporte tecnológico";
 
     return {
       meta: [
@@ -128,17 +122,11 @@ function Index() {
       <main id="conteudo" className="relative min-h-dvh overflow-x-hidden">
         <Nav />
         <Hero />
-        <Tech />
         <Tecnologias />
         <Services />
         <ComoTrabalhamos />
         <Differentials />
-        <Process />
-        <Results />
         <Projects />
-        <ProvaSocial />
-        <Testimonials />
-        <SupportPlans />
         <PreCta />
         <CtaFinal />
         <Footer />
