@@ -125,7 +125,7 @@ function ConditionsSection() {
     { Icon: FileText, title: "Materiais fornecidos por você", text: "No Site Essencial, você fornece foto, nome, número da OAB e biografia. As informações sobre áreas de atuação e diferenciais são alinhadas no início do projeto." },
     { Icon: ClipboardCheck, title: "Duas rodadas de ajustes", text: "Cada plano inclui duas rodadas de ajustes durante o desenvolvimento." },
     { Icon: Monitor, title: "Escopo definido por plano", text: "Os recursos e limites de cada modelo estão descritos na comparação dos planos." },
-  ];;
+  ];
   return (
     <section id="condicoes" className={`${backgroundStyles.section} ${section} border-t border-border/60`} aria-labelledby="conditions-title">
       <SectionBackground src="/images/gavel-book.webp" />
