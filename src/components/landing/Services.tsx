@@ -38,7 +38,7 @@ export function Services() {
             <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#84351f]/10 blur-2xl transition-opacity duration-500 group-hover:bg-[#84351f]/20" />
             <div className="relative">
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#596344]/20 bg-[#596344] text-[#f0e9dc] shadow-sm"><LineChart className="h-5 w-5"/></div>
-              <span className="mt-5 block text-[10px] font-bold tracking-[.22em] text-[#84351f]">LAQESYS · PRODUTO DE INTELIGÊNCIA</span>
+              <span className="mt-5 block text-[10px] font-bold tracking-[.22em] text-[#84351f]">LAQESYS · PRODUTO SAAS PRÓPRIO</span>
               <h3 className="mt-2 font-display text-2xl font-semibold text-[#24251f]">Plataforma de Inteligência Comercial</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#24251f]/75">Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.</p>
               <a href="/laqesys" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#84351f]/40 bg-[#84351f] px-4 py-2 text-xs font-semibold text-[#fffdf7] transition hover:border-[#84351f] hover:bg-[#84351f]">Conheça o LAQESYS <ArrowRight className="h-3.5 w-3.5"/></a>
