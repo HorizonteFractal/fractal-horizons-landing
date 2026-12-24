@@ -34,12 +34,12 @@ export function Services() {
               </div>
             </article>
           ))}
-          <article className="group relative overflow-hidden rounded-2xl border border-sky-400/30 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 p-6 text-white shadow-[0_18px_50px_-25px_rgba(0,145,255,.45)] animate-fade-up">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-400/10 text-cyan-300"><LineChart className="h-5 w-5"/></div>
-            <span className="mt-5 block text-[10px] font-bold tracking-[.22em] text-cyan-300">PRODUTO DE INTELIGÊNCIA</span>
-            <h3 className="mt-2 font-display text-2xl font-semibold">LAQESYS</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">Plataforma de inteligência e qualificação comercial. Turn Data Into Decisions.</p>
-            <a href="/laqesys" className="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/40 px-4 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-300/10">Conheça o produto <ArrowRight className="h-3.5 w-3.5"/></a>
+          <article className="group relative overflow-hidden rounded-2xl border border-[#596344]/60 bg-gradient-to-br from-[#24251f] via-[#24251f] to-[#596344]/35 p-6 text-[#f0e9dc] shadow-[0_18px_50px_-25px_rgba(89,100,68,.45)] animate-fade-up">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#f0e9dc]/25 bg-[#f0e9dc]/10 text-[#f0e9dc]"><LineChart className="h-5 w-5"/></div>
+            <span className="mt-5 block text-[10px] font-bold tracking-[.22em] text-[#f0e9dc]/70">PRODUTO PRÓPRIO · LAQESYS</span>
+            <h3 className="mt-2 font-display text-xl font-semibold">Plataforma de Inteligência Comercial</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#f0e9dc]/80">Plataforma de inteligência e qualificação comercial. Turn Data Into Decisions.</p>
+            <a href="/laqesys" className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#f0e9dc]/35 px-4 py-2 text-xs font-semibold text-[#f0e9dc] transition hover:bg-[#84351f]/45">Conheça o produto <ArrowRight className="h-3.5 w-3.5"/></a>
           </article>
         </div>
         <SectionCta label="Quero acelerar meu negócio" hint="Não sabe por onde começar? A gente mostra o caminho." />
