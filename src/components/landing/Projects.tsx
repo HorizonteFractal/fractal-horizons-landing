@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ArrowUpRight, Eye } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import landingImg from "@/assets/project-landing.jpg";
@@ -13,27 +12,8 @@ interface Project {
   image: string;
   url?: string;
   link?: string;
-  previewUrl?: string;
   featured?: boolean;
-}
-
-function LiveProjectPreview({ title, url, image }: { title: string; url: string; image: string }) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <img
-        src={failed ? image : `https://image.thum.io/get/width/1280/crop/800/noanimate/${url}`}
-        alt={`Prévia de ${title}`}
-        loading="lazy"
-        decoding="async"
-        width={1280}
-        height={800}
-        onError={() => setFailed(true)}
-        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-      />
-    </div>
-  );
+  embed?: boolean;
 }
 
 const projects: Project[] = [
@@ -43,8 +23,8 @@ const projects: Project[] = [
     desc: "Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.",
     image: landingImg,
     link: "/laqesys",
-    previewUrl: "https://horizontefractal.com.br/laqesys",
     featured: true,
+    embed: true,
   },
   {
     title: "Dashboard de indicadores",
@@ -96,29 +76,44 @@ export function Projects() {
                 style={{ animationDelay: `${0.1 * (i + 1)}s` }}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  {p.url || p.previewUrl ? (
+                  {p.embed && p.link ? (
                     <>
-                      <LiveProjectPreview title={p.title} url={p.previewUrl ?? p.url!} image={p.image} />
-                      {destination && (
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                        <iframe
+                          src={p.link}
+                          title={`Prévia da página ${p.title}`}
+                          loading="lazy"
+                          referrerPolicy="same-origin"
+                          className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0"
+                        />
+                      </div>
+                      <a
+                        href={p.link}
+                        aria-label={`Abrir página: ${p.title}`}
+                        className="absolute inset-0 z-10"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <img
+                        src={p.image}
+                        alt={`Demonstração: ${p.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        width={1024}
+                        height={640}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      {p.url && (
                         <a
-                          href={destination}
-                          target={internal ? undefined : "_blank"}
-                          rel={internal ? undefined : "noopener noreferrer"}
-                          aria-label={internal ? `Abrir página: ${p.title}` : `Ver demonstração: ${p.title}`}
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Ver demonstração: ${p.title}`}
                           className="absolute inset-0 z-10"
                         />
                       )}
                     </>
-                  ) : (
-                    <img
-                      src={p.image}
-                      alt={`Demonstração: ${p.title}`}
-                      loading="lazy"
-                      decoding="async"
-                      width={1024}
-                      height={640}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
                   )}
                   <div className={`pointer-events-none absolute inset-0 z-20 bg-gradient-to-t ${p.featured ? "from-[#24251f] via-[#24251f]/35" : "from-background via-background/30"} to-transparent opacity-90`} />
                   <span className={`pointer-events-none absolute left-4 top-4 z-20 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur ${p.featured ? "bg-[#f0e9dc]/95 text-[#84351f]" : "bg-background/70 text-brand-orange"}`}>
