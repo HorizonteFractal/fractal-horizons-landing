@@ -40,8 +40,8 @@ function CommercialHero() {
         <p className="commercial-brand-name mx-auto mt-[29.1px] max-w-4xl font-display text-foreground"><span className="commercial-brand-label"><span>Horizonte</span>{" "}<span className="text-gradient">Fractal</span></span></p>
         <span aria-hidden="true" className="mx-auto mt-[31.2px] block h-px w-[62px] bg-primary/60" />
         <Eyebrow>SITES PROFISSIONAIS PARA ADVOGADOS E ESCRITÓRIOS</Eyebrow>
-        <h1 className="mx-auto mt-[26px] max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">Seu escritório no Google e <span className="text-gradient">a um clique do WhatsApp.</span></h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">Apresente suas áreas de atuação e facilite o contato para a primeira consulta pelo WhatsApp. Um site com SEO básico para apoiar a visibilidade do escritório e a captação de clientes, sem promessa de posição no Google ou de resultados.</p>
+        <h1 className="mx-auto mt-[26px] max-w-4xl font-display text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">Seu escritório na internet, <span className="text-gradient">a um clique do WhatsApp.</span></h1>
+        <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">Apresente suas áreas de atuação e facilite o contato para a primeira consulta pelo WhatsApp. Um site com SEO básico para organizar sua presença digital e facilitar o contato inicial, sem promessa de posição no Google ou de resultados.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3"><CommercialContact /><ProductAnchor /></div>
       </div>
     </section>
@@ -68,8 +68,8 @@ function ProblemSection() {
 }
 
 const products = [
-  { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, description: ["Uma presença profissional clara e organizada para apresentar sua atuação.", "Você fornece foto, nome, número da OAB e biografia; estruturamos as informações do site conforme o escopo contratado."], price: COMMERCIAL_PRICES.essencial, url: ESSENCIAL_SITE_URL, features: ["Perfil com foto, nome, número da OAB e biografia fornecidos por você.", "Até 6 áreas de atuação.", "Até 3 diferenciais.", "Formulário de contato e integração com WhatsApp.", "Design premium com cores harmonizadas à identidade visual do escritório.", "Layout responsivo para computadores, tablets e celulares.", "Botões e links de contato adaptados para dispositivos móveis.", "SEO básico.", "Cuidados técnicos relacionados à privacidade e à LGPD.", "Páginas de Termos de Uso e Política de Cookies.", "2 rodadas de ajustes.", "Publicação do site."] },
-  { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para escritórios e estruturas jurídicas", highlight: true, description: ["Tudo do Essencial, com uma estrutura ampliada para apresentar o escritório.", "Mais espaço para organizar informações, orientar visitantes e facilitar a compreensão dos serviços oferecidos."], price: COMMERCIAL_PRICES.profissional, url: PROFISSIONAL_SITE_URL, features: ["Até 8 áreas de atuação.", "Até 5 diferenciais.", "Processo de atendimento apresentado em 4 etapas.", "FAQ com até 8 perguntas.", "Integração com Google Maps.", "2 atualizações de conteúdo durante o primeiro ano."] },
+  { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, description: ["Uma presença profissional clara e organizada para apresentar sua atuação.", "Você fornece foto, nome, número da OAB e biografia; estruturamos as informações do site conforme o escopo contratado."], price: COMMERCIAL_PRICES.essencial, paymentNote: "ou 3 parcelas de R$ 265", url: ESSENCIAL_SITE_URL, features: ["Perfil com foto, nome, número da OAB e biografia fornecidos por você.", "Até 6 áreas de atuação.", "Até 3 diferenciais.", "Formulário de contato e integração com WhatsApp.", "Design premium com cores harmonizadas à identidade visual do escritório.", "Layout responsivo para computadores, tablets e celulares.", "Botões e links de contato adaptados para dispositivos móveis.", "SEO básico.", "Cuidados técnicos relacionados à privacidade e à LGPD.", "Páginas de Termos de Uso e Política de Cookies.", "2 rodadas de ajustes.", "Publicação do site."] },
+  { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para escritórios e estruturas jurídicas", highlight: true, description: ["Tudo do Essencial, com uma estrutura ampliada para apresentar o escritório.", "Mais espaço para organizar informações, orientar visitantes e facilitar a compreensão dos serviços oferecidos."], price: COMMERCIAL_PRICES.profissional, paymentNote: "", url: PROFISSIONAL_SITE_URL, features: ["Até 8 áreas de atuação.", "Até 5 diferenciais.", "Processo de atendimento apresentado em 4 etapas.", "FAQ com até 8 perguntas.", "Integração com Google Maps.", "2 atualizações de conteúdo durante o primeiro ano."] },
 ];;
 
 function ProductCard({ product }: { product: typeof products[number] }) {
@@ -83,8 +83,7 @@ function ProductCard({ product }: { product: typeof products[number] }) {
       <h3 className="mt-2 text-2xl tracking-normal md:text-3xl">{product.name}</h3>
       <div className="mt-4 space-y-3 text-sm text-muted-foreground md:min-h-48 lg:min-h-36">{product.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
        <p className="mt-8 font-display text-4xl font-semibold text-foreground sm:text-5xl">{formatCommercialPrice(product.price)}</p>
-       {/* PREENCHER: parcelamento real de cada plano — quantidade de parcelas, valor, juros e meio de pagamento; linha opcional oculta enquanto não confirmado. */}
-       {/* Quantidades e limites não informados não são inferidos das demonstrações. */}
+       {product.paymentNote && <p className="mt-1 text-sm text-muted-foreground">{product.paymentNote}</p>}
       <div className="mb-8 mt-8">
         {product.highlight && <p className="mb-4 text-sm font-semibold text-brand-orange">Tudo do Essencial, mais:</p>}
         <ul className="space-y-4">{product.features.map((feature) => <li key={feature} className="flex items-start gap-2.5 text-sm leading-relaxed"><Check className="mt-1 h-4 w-4 shrink-0 text-brand-orange" aria-hidden="true" /><span>{feature}</span></li>)}</ul>
