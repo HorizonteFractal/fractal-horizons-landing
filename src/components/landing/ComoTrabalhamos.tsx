@@ -5,31 +5,31 @@ const steps = [
   {
     n: "01",
     title: "Diagnóstico",
-    desc: "Mapeamos gargalos, desperdícios e oportunidades escondidas na sua operação.",
+    desc: "Entendemos o contexto, os objetivos e as necessidades que o projeto precisa atender.",
     icon: Search,
   },
   {
     n: "02",
     title: "Estratégia",
-    desc: "Desenhamos o plano mais curto entre o seu cenário atual e o resultado desejado.",
+    desc: "Definimos prioridades, entregáveis e limites antes de iniciar o desenvolvimento.",
     icon: Map,
   },
   {
     n: "03",
     title: "Desenvolvimento",
-    desc: "Engenharia sob medida. IA, automação e software que nascem do seu contexto.",
+    desc: "Desenvolvemos a solução de acordo com o escopo alinhado e as necessidades do projeto.",
     icon: Code2,
   },
   {
     n: "04",
     title: "Implantação",
-    desc: "Colocamos no ar com zero trauma. Integrado, testado e pronto para escalar.",
+    desc: "Validamos os entregáveis com você e organizamos a publicação ou a entrega.",
     icon: Rocket,
   },
   {
     n: "05",
     title: "Evolução Contínua",
-    desc: "Medimos, ajustamos e otimizamos. Sua tecnologia acompanha seu crescimento.",
+    desc: "Novas melhorias e etapas de evolução podem ser planejadas conforme a necessidade e o escopo contratado.",
     icon: RefreshCw,
   },
 ];
@@ -46,7 +46,7 @@ export function ComoTrabalhamos() {
             Como <span className="text-gradient">trabalhamos</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Um método claro, rápido e sem surpresas. Da primeira conversa à evolução contínua.
+            Um processo organizado, com escopo alinhado e etapas compreensíveis.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export function ComoTrabalhamos() {
           </ol>
         </div>
 
-        <SectionCta label="Solicitar diagnóstico gratuito" context="Como Trabalhamos" />
+        <SectionCta label="Conversar sobre um projeto" context="Como Trabalhamos" />
       </div>
     </section>
   );
