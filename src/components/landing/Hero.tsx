@@ -402,10 +402,10 @@ export function Hero() {
             </a>
 
             <a
-              href="#portfolio"
+              href="#projetos"
               className="group inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-white/5"
             >
-              Ver o que já entregamos
+              Conhecer projetos e demonstrações
               <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
@@ -439,7 +439,7 @@ export function Hero() {
           <div className="overflow-hidden rounded-2xl glass p-2 glow">
             <img
               src={heroImage}
-              alt="Dashboard de automação e inteligência artificial desenvolvido pela Horizonte Fractal"
+              alt="Demonstração visual de um painel de gestão e inteligência digital"
               width={1920}
               height={1080}
               className="w-full rounded-xl"
