@@ -69,13 +69,14 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange">
-            Casos reais
+            Projetos e demonstrações
           </span>
           <h2 className="mt-3 font-display text-4xl font-semibold md:text-5xl">
-            Empresas que já vivem <span className="text-gradient">o próximo capítulo</span>
+            Ideias e soluções em <span className="text-gradient">construção digital</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Cada projeto virou uma história de crescimento. A sua pode ser a próxima.
+            Conheça produtos, iniciativas e demonstrações que ajudam a apresentar
+            diferentes possibilidades de aplicação da tecnologia.
           </p>
         </div>
 
