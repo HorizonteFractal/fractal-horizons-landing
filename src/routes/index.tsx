@@ -4,7 +4,6 @@ import { Hero } from "@/components/landing/Hero";
 import { ComoTrabalhamos } from "@/components/landing/ComoTrabalhamos";
 import { Services } from "@/components/landing/Services";
 import { Differentials } from "@/components/landing/Differentials";
-import { Tecnologias } from "@/components/landing/Tecnologias";
 import { Projects } from "@/components/landing/Projects";
 import { PreCta } from "@/components/landing/PreCta";
 import { CtaFinal } from "@/components/landing/CtaFinal";
@@ -94,7 +93,6 @@ function Index() {
       <main id="conteudo" className="relative min-h-dvh overflow-x-hidden">
         <Nav />
         <Hero />
-        <Tecnologias />
         <Services />
         <ComoTrabalhamos />
         <Differentials />
