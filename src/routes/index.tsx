@@ -3,12 +3,9 @@ import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
 import { ComoTrabalhamos } from "@/components/landing/ComoTrabalhamos";
 import { Services } from "@/components/landing/Services";
-import { Differentials } from "@/components/landing/Differentials";
 import { Projects } from "@/components/landing/Projects";
-import { PreCta } from "@/components/landing/PreCta";
 import { CtaFinal } from "@/components/landing/CtaFinal";
 import { Footer } from "@/components/landing/Footer";
-import { WhatsAppFloat } from "@/components/landing/WhatsAppFloat";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -41,9 +38,7 @@ export const Route = createFileRoute("/")({
         { name: "twitter:description", content: description },
         { name: "twitter:image", content: image },
       ],
-      links: [
-        { rel: "canonical", href: url },
-      ],
+      links: [{ rel: "canonical", href: url }],
       scripts: [
         {
           type: "application/ld+json",
@@ -76,7 +71,6 @@ export const Route = createFileRoute("/")({
                 inLanguage: "pt-BR",
                 publisher: { "@id": `${url}#organization` },
               },
-
             ],
           }),
         },
@@ -89,18 +83,17 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <a href="#conteudo" className="skip-link">Pular para o conteúdo</a>
+      <a href="#conteudo" className="skip-link">
+        Pular para o conteúdo
+      </a>
       <main id="conteudo" className="relative min-h-dvh overflow-x-hidden">
         <Nav />
         <Hero />
         <Services />
         <ComoTrabalhamos />
-        <Differentials />
         <Projects />
-        <PreCta />
         <CtaFinal />
         <Footer />
-        <WhatsAppFloat />
       </main>
     </>
   );
