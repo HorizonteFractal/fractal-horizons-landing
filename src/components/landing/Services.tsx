@@ -30,7 +30,7 @@ export function Services() {
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sunset text-primary-foreground shadow-lg transition-transform duration-300 group-hover:scale-110"><s.icon className="h-5 w-5" /></div>
                 <h3 className="mt-5 font-display text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                <div className="mt-5 flex flex-wrap gap-2"><a href={getWhatsAppUrl(s.title)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-sunset px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"><MessageCircle className="h-3.5 w-3.5" />Descobrir oportunidades<ArrowRight className="h-3 w-3" /></a></div>
+                <div className="mt-5 flex flex-wrap gap-2"><a href={getWhatsAppUrl(s.title)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-sunset px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"><MessageCircle className="h-3.5 w-3.5" />Conversar sobre esta solução<ArrowRight className="h-3 w-3" /></a></div>
               </div>
             </article>
           ))}
