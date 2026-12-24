@@ -1,8 +1,6 @@
 import { ArrowUpRight, Eye } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import landingImg from "@/assets/project-landing.jpg";
-import impactflowImg from "@/assets/hero-dashboard.jpg";
-import transportImg from "@/assets/project-transport.jpg";
 import corporateImg from "@/assets/project-corporate.jpg";
 
 interface Project {
@@ -19,7 +17,7 @@ interface Project {
 const projects: Project[] = [
   {
     title: "Plataforma de Inteligência Comercial",
-    category: "Produto próprio · LAQESYS",
+    category: "Produto SaaS próprio · LAQESYS",
     desc: "Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.",
     image: landingImg,
     link: "/laqesys",
@@ -27,23 +25,10 @@ const projects: Project[] = [
     embed: true,
   },
   {
-    title: "Dashboard de indicadores",
-    category: "Demonstração conceitual",
-    desc: "Exemplo de painel visual para organizar indicadores e apoiar a leitura de informações.",
-    image: impactflowImg,
-    url: "https://lingering-bar-71b4.fernando-aracenabello.workers.dev/",
-  },
-  {
-    title: "Interface para operação logística",
-    category: "Demonstração conceitual",
-    desc: "Exemplo visual de uma interface digital para organizar informações de uma operação logística.",
-    image: transportImg,
-  },
-  {
-    title: "Site institucional para advocacia",
+    title: "Presença Corporativa Premium",
     url: "https://profissional-advocacia-demo.netlify.app/",
     category: "Demonstração de site",
-    desc: "Demonstração de uma estrutura institucional para apresentar um profissional e facilitar o contato.",
+    desc: "Um portal que fala com CEO. Autoridade no ar, oportunidades chegando sozinhas.",
     image: corporateImg,
   },
 ];
@@ -60,8 +45,8 @@ export function Projects() {
             Ideias e soluções em <span className="text-gradient">construção digital</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Conheça produtos, iniciativas e demonstrações que ajudam a apresentar
-            diferentes possibilidades de aplicação da tecnologia.
+            Conheça nosso produto próprio e uma demonstração de presença digital
+            desenvolvida para comunicar autoridade e valor.
           </p>
         </div>
 
