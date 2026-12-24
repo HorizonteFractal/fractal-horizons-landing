@@ -19,13 +19,13 @@ export function PreCta() {
           <div className="absolute -top-20 left-1/2 -z-10 h-64 w-[120%] -translate-x-1/2 rounded-full bg-sunset opacity-25 blur-3xl" />
 
           <h2 className="font-display text-4xl font-semibold md:text-5xl">
-            E se, em 30 dias,{" "}
-            <span className="text-gradient">sua empresa fosse outra?</span>
+            O próximo passo digital da sua empresa{" "}
+            <span className="text-gradient">começa com clareza.</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Uma conversa. Sem custo, sem compromisso. Só o mapa do que
-            IA e automação podem fazer pelo seu negócio.
+            Conte o que sua empresa precisa. Vamos entender o cenário e avaliar
+            quais soluções digitais fazem sentido para o seu momento.
           </p>
 
 
@@ -46,8 +46,8 @@ export function PreCta() {
               <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-brand-gold ring-2 ring-background" />
             </div>
             <div className="text-left">
-              <p className="text-sm font-semibold text-foreground">Retorno em até 24 horas</p>
-              <p className="text-xs text-muted-foreground">A gente escuta antes de propor</p>
+              <p className="text-sm font-semibold text-foreground">Conversa inicial</p>
+              <p className="text-xs text-muted-foreground">Entendimento antes da proposta</p>
             </div>
 
           </div>
