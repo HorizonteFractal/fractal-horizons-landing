@@ -8,7 +8,7 @@ const items = [
   { icon: Layers, label: "Escopo e entregáveis alinhados" },
   { icon: BrainCircuit, label: "Tecnologia escolhida conforme a necessidade" },
   { icon: Smartphone, label: "Experiência responsiva quando prevista no projeto" },
-  { icon: ShieldCheck, label: "Decisões comerciais com revisão humana" },
+  { icon: ShieldCheck, label: "Decisões apoiadas por pessoas, não apenas ferramentas" },
   { icon: Headset, label: "Comunicação direta durante o projeto" },
 ];
 
