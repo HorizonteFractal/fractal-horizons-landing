@@ -3,7 +3,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 const links = [
   { label: "Soluções", href: "#servicos" },
   { label: "LAQESYS", href: "/laqesys" },
-  { label: "Como fazemos", href: "#processo" },
+  { label: "Como fazemos", href: "#como-trabalhamos" },
   { label: "Por que nós", href: "#diferenciais" },
   { label: "Contato", href: "#contato" },
 ];
