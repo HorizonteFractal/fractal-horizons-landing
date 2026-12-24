@@ -4,7 +4,6 @@ import {
   Mail,
   MessageCircle,
   ArrowUp,
-  MapPin,
   Phone,
   ExternalLink,
 } from "lucide-react";
@@ -13,7 +12,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 const quickLinks = [
   { label: "Início", href: "#top" },
   { label: "Soluções", href: "#servicos" },
-  { label: "Como trabalhamos", href: "#processo" },
+  { label: "Como trabalhamos", href: "#como-trabalhamos" },
   { label: "Contato", href: "#contato" },
   { label: "Política de Privacidade", href: "/privacidade" },
 ];
@@ -147,10 +146,6 @@ export function Footer() {
                   <Mail className="h-4 w-4 shrink-0 text-brand-orange/80 transition-colors group-hover:text-brand-orange" />
                   <span className="link-underline">contato@horizontefractal.com.br</span>
                 </a>
-              </li>
-              <li className="inline-flex items-start gap-2 text-sm text-muted-foreground">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-orange/80" />
-                <span>Campinas, SP — Brasil</span>
               </li>
               <li className="pt-1">
                 <a
