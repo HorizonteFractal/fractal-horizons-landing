@@ -14,19 +14,18 @@ const quickLinks = [
   { label: "Início", href: "#top" },
   { label: "Soluções", href: "#servicos" },
   { label: "Como trabalhamos", href: "#processo" },
-  { label: "Cases", href: "#projetos" },
-  { label: "Resultados", href: "#resultados" },
   { label: "Contato", href: "#contato" },
   { label: "Política de Privacidade", href: "/privacidade" },
 ];
 
 const serviceLinks = [
-  { label: "Inteligência Artificial", href: "#servicos" },
-  { label: "Automação de Processos", href: "#servicos" },
-  { label: "Software Sob Medida", href: "#servicos" },
-  { label: "Transformação Digital", href: "#servicos" },
-  { label: "Presença Digital", href: "#servicos" },
-  { label: "Aceleração de Crescimento", href: "#servicos" },
+  { label: "Desenvolvimento web e software", href: "#servicos" },
+  { label: "Inteligência artificial", href: "#servicos" },
+  { label: "Automação de processos", href: "#servicos" },
+  { label: "Identidade visual", href: "#servicos" },
+  { label: "Fotografia profissional com IA", href: "#servicos" },
+  { label: "Suporte tecnológico", href: "#servicos" },
+  { label: "LAQESYS", href: "/laqesys" },
 ];
 
 const socials = [
@@ -65,8 +64,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Aceleramos empresas com IA, automação e tecnologia sob medida.
-              Do diagnóstico à evolução contínua.
+              Desenvolvemos soluções digitais, produtos próprios e recursos
+              tecnológicos para apoiar negócios em diferentes etapas.
             </p>
 
             <div className="mt-5 flex gap-2">
@@ -176,7 +175,7 @@ export function Footer() {
 
           <div className="flex items-center gap-4">
             <p className="text-xs text-muted-foreground/70">
-              Feito para quem quer crescer com IA, automação e tecnologia sob medida.
+              Tecnologia, inteligência e soluções digitais para negócios.
             </p>
             <a
               href="#top"
