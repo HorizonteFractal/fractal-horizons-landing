@@ -12,6 +12,8 @@ interface Project {
   desc: string;
   image: string;
   url?: string;
+  previewUrl?: string;
+  featured?: boolean;
 }
 
 function LiveProjectPreview({ title, url, image }: { title: string; url: string; image: string }) {
@@ -35,33 +37,35 @@ function LiveProjectPreview({ title, url, image }: { title: string; url: string;
 
 const projects: Project[] = [
   {
-    title: "Motor de Aquisição Digital",
-    category: "Growth & IA",
+    title: "Plataforma de Inteligência Comercial",
+    category: "Produto próprio · LAQESYS",
     desc: "Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.",
     image: landingImg,
+    url: "/laqesys",
+    previewUrl: "https://horizontefractal.com.br/laqesys",
+    featured: true,
   },
   {
-    title: "ImpactFlow",
-    category: "Plataforma SaaS",
-    desc: "Decisões guiadas por dados, não por achismo. Dashboards que mostram onde agir agora.",
+    title: "Dashboard de indicadores",
+    category: "Demonstração conceitual",
+    desc: "Exemplo de painel visual para organizar indicadores e apoiar a leitura de informações.",
     image: impactflowImg,
     url: "https://lingering-bar-71b4.fernando-aracenabello.workers.dev/",
   },
   {
-    title: "Operação Digital para Logística",
-    category: "Transformação Digital",
-    desc: "Uma transportadora saiu do papel e da planilha. Hoje a operação roda no piloto automático.",
+    title: "Interface para operação logística",
+    category: "Demonstração conceitual",
+    desc: "Exemplo visual de uma interface digital para organizar informações de uma operação logística.",
     image: transportImg,
   },
   {
-    title: "Presença Corporativa Premium",
+    title: "Site institucional para advocacia",
     url: "https://profissional-advocacia-demo.netlify.app/",
-    category: "Autoridade Digital",
-    desc: "Um portal que fala com CEO. Autoridade no ar, oportunidades chegando sozinhas.",
+    category: "Demonstração de site",
+    desc: "Demonstração de uma estrutura institucional para apresentar um profissional e facilitar o contato.",
     image: corporateImg,
   },
 ];
-
 
 export function Projects() {
   return (
@@ -80,85 +84,86 @@ export function Projects() {
           </p>
         </div>
 
-
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <article
-              key={p.title}
-              className="group relative overflow-hidden rounded-2xl glass animate-fade-up"
-              style={{ animationDelay: `${0.1 * (i + 1)}s` }}
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                {p.url ? (
-                  <>
-                    <LiveProjectPreview title={p.title} url={p.url} image={p.image} />
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ver demo ao vivo: ${p.title}`}
-                      className="absolute inset-0 z-10"
+          {projects.map((p, i) => {
+            const internal = Boolean(p.url?.startsWith("/"));
+            return (
+              <article
+                key={p.title}
+                className={`group relative overflow-hidden rounded-2xl animate-fade-up ${p.featured ? "border border-[#596344]/70 bg-[#24251f] text-[#f0e9dc] shadow-[0_18px_50px_-25px_rgba(89,100,68,.65)]" : "glass"}`}
+                style={{ animationDelay: `${0.1 * (i + 1)}s` }}
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  {p.url ? (
+                    <>
+                      <LiveProjectPreview title={p.title} url={p.previewUrl ?? p.url} image={p.image} />
+                      <a
+                        href={p.url}
+                        target={internal ? undefined : "_blank"}
+                        rel={internal ? undefined : "noopener noreferrer"}
+                        aria-label={internal ? `Abrir página: ${p.title}` : `Ver demonstração: ${p.title}`}
+                        className="absolute inset-0 z-10"
+                      />
+                    </>
+                  ) : (
+                    <img
+                      src={p.image}
+                      alt={`Demonstração: ${p.title}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={1024}
+                      height={640}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  </>
-                ) : (
-                  <img
-                    src={p.image}
-                    alt={`Case ${p.title} — ${p.category}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={1024}
-                    height={640}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                )}
-                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
-                <span className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
-                  {p.category}
-                </span>
-              </div>
-
-              <div className="relative p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-xl font-semibold">
-                    {p.url ? (
-                      <a href={p.url} target="_blank" rel="noopener noreferrer">
-                        {p.title}
-                      </a>
-                    ) : (
-                      p.title
-                    )}
-                  </h3>
-                  <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-orange" />
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.desc}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                      Ver demo ao vivo
-                    </a>
                   )}
-                  <a
-                    href={getWhatsAppUrl()}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                    Quero resultado parecido
-
-                  </a>
+                  <div className={`pointer-events-none absolute inset-0 z-20 bg-gradient-to-t ${p.featured ? "from-[#24251f] via-[#24251f]/35" : "from-background via-background/30"} to-transparent opacity-90`} />
+                  <span className={`pointer-events-none absolute left-4 top-4 z-20 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur ${p.featured ? "bg-[#f0e9dc]/95 text-[#84351f]" : "bg-background/70 text-brand-orange"}`}>
+                    {p.category}
+                  </span>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="relative p-6">
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="font-display text-xl font-semibold">
+                      {p.url ? (
+                        <a href={p.url} target={internal ? undefined : "_blank"} rel={internal ? undefined : "noopener noreferrer"}>
+                          {p.title}
+                        </a>
+                      ) : (
+                        p.title
+                      )}
+                    </h3>
+                    <ArrowUpRight className={`h-5 w-5 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${p.featured ? "text-[#f0e9dc]/70 group-hover:text-[#f0e9dc]" : "text-muted-foreground group-hover:text-brand-orange"}`} />
+                  </div>
+                  <p className={`mt-2 text-sm leading-relaxed ${p.featured ? "text-[#f0e9dc]/80" : "text-muted-foreground"}`}>
+                    {p.desc}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {p.url && (
+                      <a
+                        href={p.url}
+                        target={internal ? undefined : "_blank"}
+                        rel={internal ? undefined : "noopener noreferrer"}
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${p.featured ? "border-[#f0e9dc]/30 bg-[#f0e9dc]/10 text-[#f0e9dc] hover:bg-[#84351f]" : "border-border bg-background/40 hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"}`}
+                      >
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        {internal ? "Conhecer o LAQESYS" : "Ver demonstração"}
+                      </a>
+                    )}
+                    <a
+                      href={getWhatsAppUrl()}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${p.featured ? "border-[#f0e9dc]/30 bg-[#f0e9dc]/10 text-[#f0e9dc] hover:bg-[#84351f]" : "border-border bg-background/40 hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"}`}
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      Conversar sobre um projeto
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
