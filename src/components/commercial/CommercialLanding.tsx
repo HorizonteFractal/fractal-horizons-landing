@@ -70,7 +70,7 @@ function ProblemSection() {
 const products = [
   { name: "Site Essencial", badge: "ESSENCIAL", audience: "Para advogados autônomos", highlight: false, description: ["Uma presença profissional clara e organizada para apresentar sua atuação.", "Você fornece foto, nome, número da OAB e biografia; estruturamos as informações do site conforme o escopo contratado."], price: COMMERCIAL_PRICES.essencial, paymentNote: "ou 3 parcelas de R$ 265", url: ESSENCIAL_SITE_URL, features: ["Perfil com foto, nome, número da OAB e biografia fornecidos por você.", "Até 6 áreas de atuação.", "Até 3 diferenciais.", "Formulário de contato e integração com WhatsApp.", "Design premium com cores harmonizadas à identidade visual do escritório.", "Layout responsivo para computadores, tablets e celulares.", "Botões e links de contato adaptados para dispositivos móveis.", "SEO básico.", "Cuidados técnicos relacionados à privacidade e à LGPD.", "Páginas de Termos de Uso e Política de Cookies.", "2 rodadas de ajustes.", "Publicação do site."] },
   { name: "Site Profissional", badge: "PROFISSIONAL", audience: "Para escritórios e estruturas jurídicas", highlight: true, description: ["Tudo do Essencial, com uma estrutura ampliada para apresentar o escritório.", "Mais espaço para organizar informações, orientar visitantes e facilitar a compreensão dos serviços oferecidos."], price: COMMERCIAL_PRICES.profissional, paymentNote: "", url: PROFISSIONAL_SITE_URL, features: ["Até 8 áreas de atuação.", "Até 5 diferenciais.", "Processo de atendimento apresentado em 4 etapas.", "FAQ com até 8 perguntas.", "Integração com Google Maps.", "2 atualizações de conteúdo durante o primeiro ano."] },
-];;
+];
 
 function ProductCard({ product }: { product: typeof products[number] }) {
   return (
