@@ -31,7 +31,6 @@ const models = [
     sections: [
       ["Apresentação do escritório", "institucional"],
       ["Áreas de atuação", "areas"],
-      ["Corpo jurídico", "advogado"],
       ["Processo de atendimento", "processo"],
       ["Perguntas frequentes", "faq"],
     ],
