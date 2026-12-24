@@ -79,8 +79,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Horizonte Fractal | IA, Automação e Transformação Digital para Empresas" },
-      { name: "description", content: "Aceleramos o crescimento de empresas com Inteligência Artificial, automação de processos, desenvolvimento de software sob medida e transformação digital." },
+      { title: "Horizonte Fractal | Tecnologia e Soluções Digitais para Negócios" },
+      { name: "description", content: "Desenvolvimento web e software, inteligência artificial, automação, identidade visual, fotografia profissional com IA e soluções tecnológicas para negócios." },
       { name: "author", content: "Horizonte Fractal" },
 
       { name: "theme-color", content: "#0d0d0d" },
