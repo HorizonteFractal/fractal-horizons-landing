@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, ShieldCheck, Eye, MessageCircle, Monitor, Smartphone, Zap, Minus, Monitor, FileText, ClipboardCheck } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck, Eye, MessageCircle, Monitor, Smartphone, Zap, Minus, FileText, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -133,9 +133,6 @@ function ConditionsSection() {
         <div className="mx-auto max-w-3xl text-center"><Eyebrow>ESCOPO E CONDIÇÕES</Eyebrow><h2 id="conditions-title" className={heading}>Tudo esclarecido antes de começar.</h2><p className="mt-5 text-muted-foreground">Sem surpresas: você sabe exatamente o que recebe em cada modelo.</p></div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">{items.map(({ Icon, title, text }) => <Card key={title} className="rounded-2xl glass p-7"><Icon className="h-6 w-6 text-brand-orange" aria-hidden="true" /><h3 className="mt-6 text-xl tracking-normal">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></Card>)}</div>
         <p className="mt-6 text-center text-muted-foreground">O conteúdo publicado no site é de responsabilidade do advogado e deve observar o Código de Ética e Disciplina e o Provimento 205/2021 da OAB sobre publicidade na advocacia.</p>
-        {/* PREENCHER: confirmar se a redação é extra (com valor e escopo) ou incluída no Profissional antes de exibir a opção.
-        <p className="mt-6 text-center text-muted-foreground">Não tem os textos? Podemos redigir para você.</p>
-        */}
       </div>
     </section>
   );
