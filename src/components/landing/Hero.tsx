@@ -22,7 +22,7 @@ const trustBenefits = [
   {
     icon: Cpu,
     title: "Menos esforço, mais resultado",
-    desc: "Sua equipe livre do operacional. Até 70% de horas recuperadas.",
+    desc: "Soluções digitais pensadas a partir da rotina e dos objetivos da sua empresa.",
   },
   {
     icon: Layers,
@@ -31,8 +31,8 @@ const trustBenefits = [
   },
   {
     icon: TrendingUp,
-    title: "Crescimento em 90 dias",
-    desc: "Impacto mensurável no faturamento. Rápido, previsível, real.",
+    title: "Tecnologia com propósito",
+    desc: "Escolhemos ferramentas e abordagens conforme a necessidade de cada projeto.",
   },
 ];
 
@@ -284,9 +284,9 @@ export function Hero() {
         <p className="animate-fade-up mx-auto mt-5 max-w-xl text-center text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl"
           style={{ animationDelay: "0.1s" }}
         >
-          Enquanto seus concorrentes lutam com planilhas, você automatiza,
-          decide com IA e cresce mais rápido. É assim que a Horizonte Fractal
-          transforma negócios.
+          Desenvolvemos soluções digitais para negócios: da presença online
+          ao software sob medida, da inteligência artificial à automação.
+          Tecnologia aplicada aos desafios reais da sua empresa.
         </p>
 
         {/* 3 Trust benefit cards */}
@@ -422,11 +422,11 @@ export function Hero() {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Zap className="h-3.5 w-3.5 text-brand-orange" aria-hidden />
-            Falamos com você em 2h
+            Atendimento direto
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-3.5 w-3.5 text-brand-orange" aria-hidden />
-            Seus dados sempre seguros
+            Soluções sob medida
           </span>
         </div>
 
