@@ -13,7 +13,7 @@ const quickLinks = [
   { label: "Início", href: "#top" },
   { label: "Soluções", href: "#servicos" },
   { label: "Como trabalhamos", href: "#como-trabalhamos" },
-  { label: "Cases", href: "#projetos" },
+  { label: "Projetos e demonstrações", href: "#projetos" },
   { label: "Contato", href: "#contato" },
   { label: "Política de Privacidade", href: "/privacidade" },
 ];
