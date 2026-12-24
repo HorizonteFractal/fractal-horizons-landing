@@ -5,7 +5,7 @@ const benefits = [
   "Conversa inicial",
   "Conversa sem enrolação",
   "Solução sob medida",
-  "Parceria de longo prazo",
+  "Escopo alinhado antes do início",
 ];
 
 
