@@ -1,5 +1,4 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { DELIVERY_TERMS } from "@/lib/commercial-offer";
 
 export function CommercialFAQ() {
   return (
@@ -8,32 +7,18 @@ export function CommercialFAQ() {
         <p className="text-center text-xs font-medium uppercase text-brand-orange">DÚVIDAS FREQUENTES</p>
         <h2 id="faq-title" className="mt-3 text-center font-display text-4xl font-semibold md:text-5xl">Antes de colocar seu escritório no ar.</h2>
         <Accordion type="single" collapsible className="mt-10">
-          <AccordionItem value="prazo">
-            <AccordionTrigger className="gap-4 text-base">Quando começa o prazo de entrega?</AccordionTrigger>
-            <AccordionContent className="leading-relaxed text-muted-foreground">O prazo é de até {DELIVERY_TERMS.businessDays} dias úteis, contado a partir do recebimento da logo, dos textos e das imagens para o site.</AccordionContent>
-          </AccordionItem>
           <AccordionItem value="materiais">
             <AccordionTrigger className="gap-4 text-base">Quais materiais preciso enviar?</AccordionTrigger>
-            <AccordionContent className="leading-relaxed text-muted-foreground">Você fornece a logo, os textos e as imagens do advogado ou escritório. Nos textos, apresente suas áreas de atuação e as informações de atendimento que deseja publicar.</AccordionContent>
+            <AccordionContent className="leading-relaxed text-muted-foreground">No Site Essencial, você fornece foto, nome, número da OAB e biografia. Também alinhamos as informações sobre as áreas de atuação e os diferenciais que deseja apresentar.</AccordionContent>
           </AccordionItem>
-          {/* PREENCHER: domínio e hospedagem — confirmar inclusão, titularidade, contratação, custos e renovação antes de ativar o item abaixo.
-          <AccordionItem value="dominio"><AccordionTrigger>Domínio e hospedagem estão incluídos?</AccordionTrigger><AccordionContent>Resposta real sobre domínio e hospedagem.</AccordionContent></AccordionItem>
-          */}
-          {/* PREENCHER: formas de pagamento — confirmar opções e condições antes de ativar.
-          <AccordionItem value="pagamento"><AccordionTrigger>Quais são as formas de pagamento?</AccordionTrigger><AccordionContent>Condições reais de pagamento.</AccordionContent></AccordionItem>
-          */}
-          {/* PREENCHER: número de revisões por plano e limites dos ajustes.
-          <AccordionItem value="revisoes"><AccordionTrigger>Quantas revisões estão incluídas?</AccordionTrigger><AccordionContent>Quantidade e escopo reais por plano.</AccordionContent></AccordionItem>
-          */}
-          {/* PREENCHER: suporte pós-entrega — duração, canais, escopo e possíveis custos.
-          <AccordionItem value="suporte"><AccordionTrigger>Como funciona o suporte pós-entrega?</AccordionTrigger><AccordionContent>Condições reais de suporte.</AccordionContent></AccordionItem>
-          */}
-          {/* PREENCHER: propriedade do site — direitos, acesso, arquivos e transferência.
-          <AccordionItem value="propriedade"><AccordionTrigger>O site será de minha propriedade?</AccordionTrigger><AccordionContent>Condições reais de propriedade e acesso.</AccordionContent></AccordionItem>
-          */}
-          {/* PREENCHER: garantia — confirmar se existe, prazo, cobertura e condições; não prometer resultados.
-          <AccordionItem value="garantia"><AccordionTrigger>Existe alguma garantia?</AccordionTrigger><AccordionContent>Condições reais, se houver garantia.</AccordionContent></AccordionItem>
-          */}
+          <AccordionItem value="escopo">
+            <AccordionTrigger className="gap-4 text-base">O que muda entre os planos?</AccordionTrigger>
+            <AccordionContent className="leading-relaxed text-muted-foreground">O Essencial inclui até 6 áreas de atuação e 3 diferenciais. O Profissional amplia para até 8 áreas e 5 diferenciais e acrescenta processo em 4 etapas, FAQ com até 8 perguntas, integração com Google Maps e duas atualizações de conteúdo durante o primeiro ano.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="conteudo">
+            <AccordionTrigger className="gap-4 text-base">Quem fornece e aprova o conteúdo jurídico?</AccordionTrigger>
+            <AccordionContent className="leading-relaxed text-muted-foreground">O advogado ou escritório fornece e aprova as informações profissionais e o conteúdo jurídico antes da publicação. A apresentação deve observar as regras aplicáveis à publicidade na advocacia.</AccordionContent>
+          </AccordionItem>
         </Accordion>
       </div>
     </section>
