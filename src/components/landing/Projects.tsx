@@ -6,6 +6,7 @@ interface Project {
   desc: string;
   url?: string;
   link?: string;
+  ctaUrl?: string;
   featured?: boolean;
   embed?: boolean;
 }
@@ -22,6 +23,7 @@ const projects: Project[] = [
   {
     title: "Presença Corporativa Premium",
     url: "https://profissional-advocacia-demo.netlify.app/",
+    ctaUrl: "/sites",
     category: "Demonstração de site",
     desc: "Um portal que fala com CEO. Autoridade no ar, oportunidades chegando sozinhas.",
     embed: true,
@@ -49,6 +51,8 @@ export function Projects() {
           {projects.map((project, index) => {
             const destination = project.link ?? project.url;
             const internal = Boolean(destination?.startsWith("/"));
+            const ctaDestination = project.ctaUrl ?? destination;
+            const ctaInternal = Boolean(ctaDestination?.startsWith("/"));
 
             if (project.featured) {
               return (
@@ -155,11 +159,11 @@ export function Projects() {
                     {project.desc}
                   </p>
                   <div className="mt-7">
-                    {destination && (
+                    {ctaDestination && (
                       <a
-                        href={destination}
-                        target={internal ? undefined : "_blank"}
-                        rel={internal ? undefined : "noopener noreferrer"}
+                        href={ctaDestination}
+                        target={ctaInternal ? undefined : "_blank"}
+                        rel={ctaInternal ? undefined : "noopener noreferrer"}
                         className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
                       >
                         Ver demonstração
