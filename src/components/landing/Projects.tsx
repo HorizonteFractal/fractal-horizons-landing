@@ -1,12 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import landingImg from "@/assets/project-landing.jpg";
-import corporateImg from "@/assets/project-corporate.jpg";
 
 interface Project {
   title: string;
   category: string;
   desc: string;
-  image: string;
   url?: string;
   link?: string;
   featured?: boolean;
@@ -18,7 +15,6 @@ const projects: Project[] = [
     title: "Plataforma de Inteligência Comercial",
     category: "Produto SaaS próprio · LAQESYS",
     desc: "Organiza informações sobre empresas, identifica aderência ao perfil de cliente e ajuda equipes a priorizar oportunidades com base em evidências e critérios configuráveis.",
-    image: landingImg,
     link: "/laqesys",
     featured: true,
     embed: true,
@@ -28,7 +24,7 @@ const projects: Project[] = [
     url: "https://profissional-advocacia-demo.netlify.app/",
     category: "Demonstração de site",
     desc: "Um portal que fala com CEO. Autoridade no ar, oportunidades chegando sozinhas.",
-    image: corporateImg,
+    embed: true,
   },
 ];
 
@@ -123,15 +119,26 @@ export function Projects() {
                 style={{ animationDelay: `${0.1 * (index + 1)}s` }}
               >
                 <div className="relative min-h-[260px] overflow-hidden bg-muted md:min-h-[440px]">
-                  <img
-                    src={project.image}
-                    alt={`Demonstração: ${project.title}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={1024}
-                    height={640}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  {project.embed && destination && (
+                    <>
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                        <iframe
+                          src={destination}
+                          title={`Prévia da página ${project.title}`}
+                          loading="lazy"
+                          referrerPolicy="same-origin"
+                          className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0"
+                        />
+                      </div>
+                      <a
+                        href={destination}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Abrir página: ${project.title}`}
+                        className="absolute inset-0 z-10"
+                      />
+                    </>
+                  )}
                   <span className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-orange shadow-sm backdrop-blur">
                     {project.category}
                   </span>
