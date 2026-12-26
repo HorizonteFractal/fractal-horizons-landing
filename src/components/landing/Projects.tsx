@@ -38,7 +38,7 @@ const projects: Project[] = [
   {
     title: "Plataforma de Inteligência Comercial",
     category: "Growth & IA",
-    desc: "Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.",
+    desc: "Organiza informações sobre empresas, identifica aderência ao perfil de cliente e ajuda equipes a priorizar oportunidades com base em evidências e critérios configuráveis.",
     image: landingImg,
     link: "/laqesys",
   },
