@@ -49,7 +49,7 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-8">
           {projects.map((project, index) => {
             const destination = project.link ?? project.url;
             const internal = Boolean(destination?.startsWith("/"));
@@ -58,7 +58,7 @@ export function Projects() {
               return (
                 <article
                   key={project.title}
-                  className="group relative overflow-hidden rounded-3xl border border-[#596344]/70 bg-[#24251f] text-[#f0e9dc] shadow-[0_24px_70px_-28px_rgba(89,100,68,.75)] animate-fade-up md:col-span-2 md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"
+                  className="group relative overflow-hidden rounded-3xl border border-[#596344]/70 bg-[#24251f] text-[#f0e9dc] shadow-[0_24px_70px_-28px_rgba(89,100,68,.75)] animate-fade-up md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"
                   style={{ animationDelay: `${0.1 * (index + 1)}s` }}
                 >
                   <div className="relative min-h-[260px] overflow-hidden bg-[#eee8da] md:min-h-[440px]">
@@ -119,10 +119,10 @@ export function Projects() {
             return (
               <article
                 key={project.title}
-                className="group relative overflow-hidden rounded-2xl glass animate-fade-up"
+                className="group relative overflow-hidden rounded-3xl border border-border/70 glass shadow-lg animate-fade-up md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"
                 style={{ animationDelay: `${0.1 * (index + 1)}s` }}
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative min-h-[260px] overflow-hidden bg-muted md:min-h-[440px]">
                   <img
                     src={project.image}
                     alt={`Demonstração: ${project.title}`}
@@ -130,30 +130,33 @@ export function Projects() {
                     decoding="async"
                     width={1024}
                     height={640}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <span className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
+                  <span className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-orange shadow-sm backdrop-blur">
                     {project.category}
                   </span>
                 </div>
 
-                <div className="relative p-6">
-                  <h3 className="font-display text-xl font-semibold">
+                <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">
+                    Demonstração
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-semibold leading-tight md:text-3xl lg:text-4xl">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
                     {project.desc}
                   </p>
-                  <div className="mt-5">
+                  <div className="mt-7">
                     {destination && (
                       <a
                         href={destination}
                         target={internal ? undefined : "_blank"}
                         rel={internal ? undefined : "noopener noreferrer"}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
                       >
-                        <ArrowUpRight className="h-3.5 w-3.5" />
                         Ver demonstração
+                        <ArrowUpRight className="h-4 w-4" />
                       </a>
                     )}
                   </div>
