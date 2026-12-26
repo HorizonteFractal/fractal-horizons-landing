@@ -1,9 +1,5 @@
-import { useState } from "react";
-import { ArrowUpRight, Eye } from "lucide-react";
-import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { ArrowUpRight } from "lucide-react";
 import landingImg from "@/assets/project-landing.jpg";
-import impactflowImg from "@/assets/hero-dashboard.jpg";
-import transportImg from "@/assets/project-transport.jpg";
 import corporateImg from "@/assets/project-corporate.jpg";
 
 interface Project {
@@ -13,167 +9,161 @@ interface Project {
   image: string;
   url?: string;
   link?: string;
-}
-
-function LiveProjectPreview({ title, url, image }: { title: string; url: string; image: string }) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <img
-        src={failed ? image : `https://image.thum.io/get/width/1280/crop/800/noanimate/${url}`}
-        alt={`Prévia de ${title}`}
-        loading="lazy"
-        decoding="async"
-        width={1280}
-        height={800}
-        onError={() => setFailed(true)}
-        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-      />
-    </div>
-  );
+  featured?: boolean;
+  embed?: boolean;
 }
 
 const projects: Project[] = [
   {
     title: "Plataforma de Inteligência Comercial",
-    category: "Growth & IA",
+    category: "Produto SaaS próprio · LAQESYS",
     desc: "Organiza informações sobre empresas, identifica aderência ao perfil de cliente e ajuda equipes a priorizar oportunidades com base em evidências e critérios configuráveis.",
     image: landingImg,
     link: "/laqesys",
-  },
-  {
-    title: "ImpactFlow",
-    category: "Plataforma SaaS",
-    desc: "Decisões guiadas por dados, não por achismo. Dashboards que mostram onde agir agora.",
-    image: impactflowImg,
-    url: "https://lingering-bar-71b4.fernando-aracenabello.workers.dev/",
-  },
-  {
-    title: "Operação Digital para Logística",
-    category: "Transformação Digital",
-    desc: "Uma transportadora saiu do papel e da planilha. Hoje a operação roda no piloto automático.",
-    image: transportImg,
+    featured: true,
+    embed: true,
   },
   {
     title: "Presença Corporativa Premium",
     url: "https://profissional-advocacia-demo.netlify.app/",
-    category: "Autoridade Digital",
+    category: "Demonstração de site",
     desc: "Um portal que fala com CEO. Autoridade no ar, oportunidades chegando sozinhas.",
     image: corporateImg,
   },
 ];
 
-
 export function Projects() {
   return (
-    <section id="projetos" className="relative py-24 md:py-32">
+    <section id="projetos" className="relative py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange">
-            Casos reais
+            Projetos e demonstrações
           </span>
           <h2 className="mt-3 font-display text-4xl font-semibold md:text-5xl">
-            Empresas que já vivem <span className="text-gradient">o próximo capítulo</span>
+            Ideias e soluções em <span className="text-gradient">construção digital</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Cada projeto virou uma história de crescimento. A sua pode ser a próxima.
+            Conheça nosso produto próprio e uma demonstração de presença digital
+            desenvolvida para comunicar autoridade e valor.
           </p>
         </div>
 
+        <div className="mt-12 grid grid-cols-1 gap-16">
+          {projects.map((project, index) => {
+            const destination = project.link ?? project.url;
+            const internal = Boolean(destination?.startsWith("/"));
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <article
-              key={p.title}
-              className="group relative overflow-hidden rounded-2xl glass animate-fade-up"
-              style={{ animationDelay: `${0.1 * (i + 1)}s` }}
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                {p.url ? (
-                  <>
-                    <LiveProjectPreview title={p.title} url={p.url} image={p.image} />
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ver demo ao vivo: ${p.title}`}
-                      className="absolute inset-0 z-10"
-                    />
-                  </>
-                ) : (
-                  <>
-                    <img
-                      src={p.image}
-                      alt={`Case ${p.title} — ${p.category}`}
-                      loading="lazy"
-                      decoding="async"
-                      width={1024}
-                      height={640}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    {p.link && <a href={p.link} aria-label={`Conheça o projeto ${p.title}`} className="absolute inset-0 z-10" />}
-                  </>
-                )}
-                <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-background via-background/30 to-transparent opacity-90" />
-                <span className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-background/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-brand-orange backdrop-blur">
-                  {p.category}
-                </span>
-              </div>
-
-              <div className="relative p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display text-xl font-semibold">
-                    {p.url ? (
-                      <a href={p.url} target="_blank" rel="noopener noreferrer">
-                        {p.title}
-                      </a>
-                    ) : p.link ? (
-                      <a href={p.link}>{p.title}</a>
-                    ) : (
-                      p.title
+            if (project.featured) {
+              return (
+                <article
+                  key={project.title}
+                  className="group relative overflow-hidden rounded-3xl border border-[#596344]/70 bg-[#24251f] text-[#f0e9dc] shadow-[0_24px_70px_-28px_rgba(89,100,68,.75)] animate-fade-up md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"
+                  style={{ animationDelay: `${0.1 * (index + 1)}s` }}
+                >
+                  <div className="relative min-h-[260px] overflow-hidden bg-[#eee8da] md:min-h-[440px]">
+                    {project.embed && project.link && (
+                      <>
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                          <iframe
+                            src={project.link}
+                            title={`Prévia da página ${project.title}`}
+                            loading="lazy"
+                            referrerPolicy="same-origin"
+                            className="absolute left-0 top-0 h-[200%] w-[200%] origin-top-left scale-50 border-0"
+                          />
+                        </div>
+                        <a
+                          href={project.link}
+                          aria-label={`Abrir página: ${project.title}`}
+                          className="absolute inset-0 z-10"
+                        />
+                      </>
                     )}
-                  </h3>
-                  <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-orange" />
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.desc}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {p.url && (
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                      Ver demo ao vivo
-                    </a>
-                  )}
-                  {p.link && (
-                    <a
-                      href={p.link}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                      Conhecer o LAQESYS
-                    </a>
-                  )}
-                  <a
-                    href={getWhatsAppUrl()}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/40 px-4 py-2 text-xs font-semibold transition-all hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                    Quero resultado parecido
+                    <span className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-[#f0e9dc]/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#84351f] shadow-sm">
+                      {project.category}
+                    </span>
+                  </div>
 
-                  </a>
+                  <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#c17a5e]">
+                      Produto em destaque
+                    </span>
+                    <h3 className="mt-3 font-display text-2xl font-semibold leading-tight md:text-3xl lg:text-4xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#f0e9dc]/80 md:text-base">
+                      {project.desc}
+                    </p>
+                    <div className="mt-7">
+                      {destination && (
+                        <a
+                          href={destination}
+                          target={internal ? undefined : "_blank"}
+                          rel={internal ? undefined : "noopener noreferrer"}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#84351f] px-5 py-3 text-sm font-semibold text-[#fff8ed] shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 hover:bg-[#9a452b]"
+                        >
+                          Conhecer o LAQESYS
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-6 text-xs text-[#f0e9dc]/55">
+                      Inteligência comercial para transformar informações em decisões.
+                    </p>
+                  </div>
+                </article>
+              );
+            }
+
+            return (
+              <article
+                key={project.title}
+                className="group relative overflow-hidden rounded-3xl border border-border/70 glass shadow-lg animate-fade-up md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)]"
+                style={{ animationDelay: `${0.1 * (index + 1)}s` }}
+              >
+                <div className="relative min-h-[260px] overflow-hidden bg-muted md:min-h-[440px]">
+                  <img
+                    src={project.image}
+                    alt={`Demonstração: ${project.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={1024}
+                    height={640}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute left-5 top-5 z-20 rounded-full bg-background/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-orange shadow-sm backdrop-blur">
+                    {project.category}
+                  </span>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-orange">
+                    Demonstração
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-semibold leading-tight md:text-3xl lg:text-4xl">
+                    {project.title}
+                  </h3>
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {project.desc}
+                  </p>
+                  <div className="mt-7">
+                    {destination && (
+                      <a
+                        href={destination}
+                        target={internal ? undefined : "_blank"}
+                        rel={internal ? undefined : "noopener noreferrer"}
+                        className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-5 py-3 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-brand-orange/60 hover:bg-sunset hover:text-primary-foreground"
+                      >
+                        Ver demonstração
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

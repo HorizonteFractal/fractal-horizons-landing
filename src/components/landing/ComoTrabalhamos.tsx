@@ -1,42 +1,29 @@
-import { Search, Map, Code2, Rocket, RefreshCw } from "lucide-react";
-import { SectionCta } from "./SectionCta";
+import { Search, Code2, Rocket } from "lucide-react";
 
 const steps = [
   {
     n: "01",
-    title: "Diagnóstico",
-    desc: "Mapeamos gargalos, desperdícios e oportunidades escondidas na sua operação.",
+    title: "Entendimento",
+    desc: "Entendemos o contexto, os objetivos e as necessidades do projeto.",
     icon: Search,
   },
   {
     n: "02",
-    title: "Estratégia",
-    desc: "Desenhamos o plano mais curto entre o seu cenário atual e o resultado desejado.",
-    icon: Map,
-  },
-  {
-    n: "03",
     title: "Desenvolvimento",
-    desc: "Engenharia sob medida. IA, automação e software que nascem do seu contexto.",
+    desc: "Construímos a solução conforme o escopo e as prioridades alinhadas.",
     icon: Code2,
   },
   {
-    n: "04",
-    title: "Implantação",
-    desc: "Colocamos no ar com zero trauma. Integrado, testado e pronto para escalar.",
+    n: "03",
+    title: "Entrega",
+    desc: "Validamos os entregáveis e organizamos a publicação ou a entrega.",
     icon: Rocket,
-  },
-  {
-    n: "05",
-    title: "Evolução Contínua",
-    desc: "Medimos, ajustamos e otimizamos. Sua tecnologia acompanha seu crescimento.",
-    icon: RefreshCw,
   },
 ];
 
 export function ComoTrabalhamos() {
   return (
-    <section id="como-trabalhamos" className="relative py-24 md:py-32">
+    <section id="como-trabalhamos" className="relative py-20 md:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-brand-orange">
@@ -46,49 +33,36 @@ export function ComoTrabalhamos() {
             Como <span className="text-gradient">trabalhamos</span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Um método claro, rápido e sem surpresas. Da primeira conversa à evolução contínua.
+            Etapas claras, com escopo alinhado antes do início.
           </p>
         </div>
 
-        <div className="relative mt-16">
-          {/* Desktop connector line */}
-          <div className="absolute top-12 left-[10%] right-[10%] hidden h-px md:block">
-            <div className="h-full w-full bg-gradient-to-r from-transparent via-brand-orange/40 to-transparent" />
-          </div>
-
-          <ol className="relative grid gap-8 md:grid-cols-5 md:gap-6">
-            {steps.map((s, i) => {
-              const Icon = s.icon;
-              return (
-                <li
-                  key={s.n}
-                  className="animate-fade-up relative flex flex-col items-center text-center"
-                  style={{ animationDelay: `${0.15 * (i + 1)}s` }}
-                >
-                  {/* Top node */}
-                  <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-sunset font-display text-sm font-bold text-primary-foreground shadow-[0_0_30px_-6px_oklch(0.78_0.13_82/0.45)] md:h-16 md:w-16">
-                    <Icon className="h-5 w-5 md:h-6 md:w-6" />
-                  </div>
-
-                  {/* Card */}
-                  <div className="mt-6 rounded-2xl glass p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40">
-                    <span className="font-display text-xs font-bold text-brand-orange/70">
-                      {s.n}
-                    </span>
-                    <h3 className="mt-1 font-display text-base font-semibold">
-                      {s.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      {s.desc}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-
-        <SectionCta label="Solicitar diagnóstico gratuito" context="Como Trabalhamos" />
+        <ol className="relative mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+          {steps.map((step) => {
+            const Icon = step.icon;
+            return (
+              <li
+                key={step.n}
+                className="relative flex flex-col items-center text-center"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-sunset font-display text-sm font-bold text-primary-foreground shadow-[0_0_30px_-6px_oklch(0.78_0.13_82/0.45)]">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div className="mt-5 w-full rounded-2xl glass p-5">
+                  <span className="font-display text-xs font-bold text-brand-orange/70">
+                    {step.n}
+                  </span>
+                  <h3 className="mt-1 font-display text-base font-semibold">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {step.desc}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
