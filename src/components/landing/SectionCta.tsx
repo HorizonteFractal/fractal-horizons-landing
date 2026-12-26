@@ -8,7 +8,7 @@ interface SectionCtaProps {
 }
 
 export function SectionCta({
-  label = "Solicitar diagnóstico gratuito",
+  label = "Conversar sobre um projeto",
   context,
   hint,
 }: SectionCtaProps) {

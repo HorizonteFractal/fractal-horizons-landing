@@ -14,12 +14,11 @@ const models = [
     quoteModel: QUOTE_MODELS[0],
     url: ESSENCIAL_SITE_URL,
     audience: "Para advogados autônomos",
-    description: "Uma apresentação direta do advogado, das áreas de atuação e das etapas do atendimento.",
+    description: "Uma apresentação direta do advogado, das áreas de atuação e dos diferenciais do atendimento.",
     sections: [
       ["Perfil do advogado", "advogado"],
       ["Áreas de atuação", "areas"],
       ["Diferenciais do atendimento", "diferenciais"],
-      ["Etapas do atendimento", "processo"],
     ],
   },
   {
@@ -28,12 +27,12 @@ const models = [
     quoteModel: QUOTE_MODELS[1],
     url: PROFISSIONAL_SITE_URL,
     audience: "Para advogados e escritórios",
-    description: "Uma presença institucional mais completa, com espaço para a equipe, perguntas frequentes e conteúdo jurídico.",
+    description: "Uma apresentação ampliada, com processo de atendimento, perguntas frequentes e integração com Google Maps.",
     sections: [
       ["Apresentação do escritório", "institucional"],
       ["Áreas de atuação", "areas"],
-      ["Corpo jurídico", "advogado"],
-      ["Artigos jurídicos", "blog"],
+      ["Processo de atendimento", "processo"],
+      ["Perguntas frequentes", "faq"],
     ],
   },
 ];

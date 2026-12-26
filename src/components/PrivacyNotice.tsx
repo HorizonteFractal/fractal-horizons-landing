@@ -24,7 +24,8 @@ export function PrivacyNotice() {
     setDismissed(true);
   };
 
-  if (dismissed) return null;
+  const isEmbedded = typeof window !== "undefined" && window.self !== window.top;
+  if (dismissed || isEmbedded) return null;
 
   return (
     <aside

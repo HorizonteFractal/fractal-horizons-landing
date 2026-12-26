@@ -13,8 +13,8 @@ export function CtaFinal() {
             <span className="text-gradient">começa com uma conversa</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-muted-foreground">
-            Chega de adiar. Vamos entender seu momento e mostrar o caminho
-            mais curto até o próximo patamar.
+            Vamos entender seu momento e conversar sobre as soluções que fazem
+            sentido para os objetivos da sua empresa.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
