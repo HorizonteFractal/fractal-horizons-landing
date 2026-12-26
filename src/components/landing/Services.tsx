@@ -94,7 +94,7 @@ export function Services() {
                 Plataforma de Inteligência Comercial
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#24251f]/75">
-                Leads certos, no momento certo. IA qualifica, automação nutre, o vendedor só fecha.
+                Organize informações sobre empresas, identifique aderência ao perfil de cliente e ajude sua equipe a priorizar oportunidades com base em evidências e critérios configuráveis.
               </p>
               <a
                 href="/laqesys"
