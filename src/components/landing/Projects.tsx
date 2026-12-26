@@ -49,7 +49,7 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-16">
           {projects.map((project, index) => {
             const destination = project.link ?? project.url;
             const internal = Boolean(destination?.startsWith("/"));
